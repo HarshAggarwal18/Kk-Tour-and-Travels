@@ -13,6 +13,18 @@ class Quiet(SimpleHTTPRequestHandler):
   try: super().copyfile(source,outputfile)
   except (BrokenPipeError, ConnectionResetError):pass
  def log_message(self,*args):pass
+import json
+config=json.loads(Path('data/business.json').read_text())
+fleet=config['fleet']
+def fee(car,days):
+ def rupees(x):
+  n=str(x*days)
+  rest=n[:-3]; parts=[n[-3:]]
+  while rest:parts.insert(0,rest[-2:]);rest=rest[:-2]
+  return '₹'+','.join(parts)
+ return ' – '.join(rupees(fleet[car][k]) for k in ['low','high']) if config['showPrices'] else ''
+small=next(i for i,f in enumerate(fleet) if i>=1 and f['max']>=5)
+party=fleet[2]['max']+1
 os.chdir('out')
 ThreadingHTTPServer.request_queue_size=64
 server=ThreadingHTTPServer(('127.0.0.1',0),Quiet)
@@ -54,12 +66,12 @@ with sync_playwright() as p:
   g.locator('#pPlus').click()
   g.locator('.toggle').click()
   assert '7 days' in g.inner_text('#sheetH')
-  assert '₹28,000 – ₹33,600' in g.inner_text('#sheetTotal')
+  assert fee(small,7) in g.inner_text('#sheetTotal')
   assert '5 travellers' in parse_qs(urlparse(g.locator('#quick').get_attribute('href')).query)['text'][0]
   if os.getenv('SHOTS'):g.screenshot(path='../../fare'+str(w)+'.jpg')
   g.locator('#enqBtn').click()
   g.get_by_text('Review WhatsApp enquiry').click()
-  assert all(t in g.locator('textarea').input_value() for t in ['7 days','Do Dham','5 including','Ertiga'])
+  assert all(t in g.locator('textarea').input_value() for t in ['7 days','Do Dham','5 including',fleet[small]['name']])
   paths=sorted(Path('.').glob('*/index.html')) if w in [1440,360] else []
   g.evaluate("sessionStorage.clear()")
   if os.getenv('QUICK'):continue
@@ -70,15 +82,15 @@ with sync_playwright() as p:
    if os.environ.get('SHOTS'):
     g.screenshot(path='../../web'+str(w)+path.replace('/','')+'.jpg')
   goto('/plan/')
-  g.get_by_role('combobox',name='Travellers',exact=True).select_option(label='8')
+  g.get_by_role('combobox',name='Travellers',exact=True).select_option(label=str(party))
   g.get_by_label('Special requests').fill('Rest stops & help')
   g.get_by_role('button',name='12 days').click()
-  assert '₹84,000 – ₹96,000' in g.inner_text('main')
+  assert fee(3,12) in g.inner_text('main')
   g.get_by_text('Review WhatsApp enquiry').click()
   msg=g.locator('textarea').input_value()
-  assert all(t in msg for t in ['₹84,000 – ₹96,000','Tempo Traveller 12','Rest stops & help','12 days'])
+  assert all(t in msg for t in [fee(3,12),fleet[3]['name'],'Rest stops & help','12 days'])
   number=g.locator('header a[href^="tel:"]').get_attribute("href").split("+")[1]
-  assert g.locator("main a.wa:visible").get_attribute("href").startswith("https://wa.me/"+os.getenv("NEXT_PUBLIC_WHATSAPP",number)+"?text=")
+  assert g.locator("main a.wa:visible").get_attribute("href").startswith("https://wa.me/"+os.getenv("NEXT_PUBLIC_WHATSAPP",config["whatsapp"])+"?text=")
   assert parse_qs(urlparse(g.locator('main a.wa:visible').get_attribute('href')).query)['text'][0]==msg
   g.get_by_text('Edit trip details').click()
   assert g.get_by_label('Special requests').input_value()=='Rest stops & help'

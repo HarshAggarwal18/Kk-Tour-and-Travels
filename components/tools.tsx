@@ -208,8 +208,11 @@ export function Planner() {
         ? options[0] + " days"
         : trips[route][2];
   const durationNumbers = duration.match(/\d+/g)?.map(Number) ?? [];
+  const [drop, setDrop] = useState("");
+  const outside =
+    city !== "Haridwar" || (!!drop.trim() && !/^haridwar$/i.test(drop.trim()));
   const estimate =
-    city === "Haridwar" && durationNumbers.length
+    !outside && durationNumbers.length
       ? fareRange(car, durationNumbers[0], durationNumbers[1])
       : "";
   return (
@@ -235,7 +238,15 @@ export function Planner() {
                   f.get("arrival") ? "Arrival — " + f.get("arrival") : "",
                   "Pickup — " + city + " · " + f.get("point"),
                   "Start — " + (date || "Flexible"),
-                  "Duration — " + duration,
+                  "Duration — " +
+                    duration +
+                    (outside
+                      ? " on circuit. Please confirm extra transfer days and charges."
+                      : ""),
+                  "Via — " +
+                    (params.get("via") === "fare"
+                      ? "Fare calculator"
+                      : "Trip planner"),
                   "Travellers — " +
                     count +
                     " including " +
@@ -246,8 +257,7 @@ export function Planner() {
                   estimate ? "Estimated taxi fare — " + estimate : "",
                   hotel
                     ? "Please quote hotels separately. Rooms requested — " +
-                      f.get("rooms") +
-                      ""
+                      f.get("rooms")
                     : "Taxi only.",
                   f.has("updates")
                     ? "Can you send evening family updates?"
@@ -316,7 +326,8 @@ export function Planner() {
                   key={city}
                   maxLength={90}
                   defaultValue={
-                    (city === params.get("city") && params.get("point")) ||
+                    (city === (params.get("city") || cities[0]) &&
+                      params.get("point")) ||
                     "Decide later"
                   }
                 />
@@ -442,7 +453,13 @@ export function Planner() {
               </label>
               <label>
                 Return drop
-                <input placeholder={city} name="drop" maxLength={90} />
+                <input
+                  placeholder={city}
+                  value={drop}
+                  onChange={(e) => setDrop(e.target.value)}
+                  name="drop"
+                  maxLength={90}
+                />
               </label>
               {hotel && (
                 <label>
@@ -471,7 +488,11 @@ export function Planner() {
               Ask about family updates
             </label>
             <div className="estimate" aria-live="polite">
-              <small>{duration} · Whole vehicle</small>
+              <small>
+                {duration}
+                {outside ? " on circuit · Transfers quoted separately" : ""} ·
+                Whole vehicle
+              </small>
               <b>{estimate || "Custom quote for " + fleet[car].name}</b>
               {estimate && <small>{site.note}</small>}
               <small>
@@ -601,6 +622,29 @@ export function Family() {
 }
 export function Checklist() {
   const [items, set] = useState<string[]>([]);
+  const [saved, status] = useState("");
+  useEffect(() => {
+    const id = requestAnimationFrame(() => {
+      try {
+        const list = JSON.parse(localStorage.getItem("packing-list") || "null");
+        if (Array.isArray(list)) {
+          set(list);
+          status("Saved on this device");
+        }
+      } catch {}
+    });
+    return () => cancelAnimationFrame(id);
+  }, []);
+  function update(next: string[], remember: boolean) {
+    set(next);
+    try {
+      if (remember) localStorage.setItem("packing-list", JSON.stringify(next));
+      else localStorage.removeItem("packing-list");
+      status(remember ? "Saved on this device" : "");
+    } catch {
+      status("Storage unavailable. Print a copy instead.");
+    }
+  }
   return (
     <Panel tag="Before you go" title="Ready for the hills?" art="a8">
       <h3>{items.length} of 5 ready</h3>
@@ -619,14 +663,24 @@ export function Checklist() {
             type="checkbox"
             checked={items.includes(t)}
             onChange={(e) =>
-              set(
+              update(
                 e.target.checked ? [...items, t] : items.filter((x) => x !== t),
+                saved === "Saved on this device",
               )
             }
           />
           {t}
         </label>
       ))}
+      <label className="updates">
+        <input
+          type="checkbox"
+          checked={saved === "Saved on this device"}
+          onChange={(e) => update(items, e.target.checked)}
+        />
+        Remember my checklist on this device
+      </label>
+      <small role="status">{saved}</small>
       <p>
         Save a copy for the road. Call {site.contact} at +{site.phone} if plans
         change. In an emergency in India, call 112.

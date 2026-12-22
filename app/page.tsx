@@ -46,6 +46,7 @@ const escapeHtml = (s: string) =>
 export default function Home() {
   // Render the supplied static story on the server. Only the map and controls need JS.
   const fields: Record<string, string> = {
+    defaultCar: escapeHtml(fleet[1].name),
     brand: escapeHtml(site.name),
     phone: site.phone,
     whatsapp: site.whatsapp,

@@ -45,7 +45,7 @@ export const information: Record<string, string[]> = {
   "privacy-policy": [
     "Your trip details",
     "a6",
-    "The fare calculator remembers route, pace, group size and vehicle in this tab. The planner builds your message in this browser. It does not save a lead on our server. Do not enter ID documents, payment details or health records.",
+    "The fare calculator remembers route, pace, group size and vehicle in this tab. The packing list stays on this device only if you choose to remember it. Untick that option to clear it. The planner builds your message in this browser. It does not save a lead on our server. Do not enter ID documents, payment details or health records.",
     "Opening WhatsApp transfers the draft to WhatsApp. Sending shares it with the chosen recipient. WhatsApp and the hosting provider have their own privacy practices.",
   ],
   "terms-cancellation-refund": [
