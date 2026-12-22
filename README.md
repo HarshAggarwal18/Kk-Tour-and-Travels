@@ -6,7 +6,7 @@ A responsive, statically exported Next.js website for a private Uttarakhand taxi
 
 Use Node.js 22 and npm. Run `npm ci` and `npm run dev`. Visit http://localhost:3000/.
 
-Copy `.env.example` to `.env.local` and enter the business details before building. All fields are public. The call link uses the WhatsApp number if a separate telephone number is omitted. The default public number for both is +91 6399167668. Update data/site.ts to remove this fallback.
+Copy `.env.example` to `.env.local` and enter the business details before building. All fields are public. Phone and WhatsApp are independent. The default public number for both is +91 6399167668. Use the public settings in data/business.json.
 
 ## How enquiries work
 
@@ -36,8 +36,12 @@ Set NEXT_PUBLIC_SITE_URL to the final HTTPS origin without a trailing slash and 
 
 ## Business settings
 
-The shared public data in data/business.json drives the contact information, rate cards, planner, terms and WhatsApp drafts. Do not put secrets here. Keep vehicles in ascending order of group size. The first five are the small sedan, Ertiga, Crysta and two Traveller sizes. For Haridwar, the estimator multiplies the low and high daily amounts by trip duration. Flexible itineraries use the shortest and longest possible durations. Other pickup cities and custom routes require a written quote. Set showPrices to false to hide rates on the customer site.
+The shared public data in data/business.json drives the contact information, rate cards, planner, terms and WhatsApp drafts. Do not put secrets here. Keep vehicles in ascending order of group size. The first five are the small sedan, Ertiga, Crysta and two Traveller sizes. For Haridwar, the estimator multiplies the low and high daily amounts by trip duration. Standard trips use the selected number of days. Other pickup cities and custom routes require a written quote. Set showPrices to false to hide rates on the customer site.
 
 The initial rates are suggested planning ranges based on [Shiv Ganga's Haridwar cab table](https://www.shivgangatravels.com/cabs) and [Char Dham Tour's rentals](https://www.chardhamtour.in/). Ertiga and the two Traveller brackets are editorial estimates. Advertised inclusions differ. Recheck operator costs before giving a binding quote. Payment and refund terms are confirmed separately with each booking.
 
-The management tool is distributed separately and should stay off GitHub Pages. It uses the owner's Git access to publish both branches together. Rebuild the website after manually editing the JSON.
+## Live owner access
+
+Open /admin/ and select a setting. Copy the new value. Sign into GitHub as the owner and open the linked publisher. Click Run workflow, choose the protected publication branch gh-pages, select the matching field, paste the value and run once. The main branch cannot deploy under the current environment rules. To apply several edits made in data/business.json on main, run republish on gh-pages with a blank value. Verify the deployment and reload /business.json. Restore an earlier setting by entering the previous public value from Git history. Never enter personal lead data or credentials in the workflow. Changes are public.
+
+Preserve .github/workflows/settings.yml in the publication branch during manual deployments. Keep both copies of the workflow in sync. When using another provider connect its production build to main with the correct site URL and root base path. GitHub Pages only updates its own deployment.
