@@ -1,5 +1,5 @@
-:HL["/Kk-Tour-and-Travels/_next/static/css/9280c093ce92a0f8.css","style"]
+:HL["/Kk-Tour-and-Travels/_next/static/css/352d4907765f2935.css","style"]
 :HL["/Kk-Tour-and-Travels/assets/logo.svg","image"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":{"n":"slug","t":"d","k":"pickup","s":["_not-found","_global-error","icon.svg","robots.txt","sitemap.xml"]},"h":131168,"c":"$Q2"}]]
-0:{"b":"uA2kbCQnaisJbU8Z-c30W","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}
+0:{"b":"fHrlV8roojNG_IinhvVXh","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}

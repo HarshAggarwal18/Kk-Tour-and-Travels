@@ -12,3 +12,5 @@ svg{position:absolute;left:0;top:0;overflow:visible}
 #ctl button{font:600 14px/1 Inter;color:#fff;background:#0E6B4E;border:0;border-radius:999px;height:40px;padding:0 18px;cursor:pointer}
 #ctl button.g{background:rgba(255,253,248,.92);color:#143A33;border:1px solid rgba(13,59,52,.3)}
 #bar{position:absolute;left:0;bottom:0;height:3px;background:#B4471C;width:0}
+#ctl{position:fixed;inset:auto 0 10px;justify-content:center}#ctl button{height:44px}#caption{display:none}
+@media(max-width:719px){#caption{position:fixed;display:block;bottom:60px;left:5%;width:90%;color:#143a33;background:#fff9ed;font:600 15px/1.35 Inter,sans-serif;text-align:center;padding:5px 0}}

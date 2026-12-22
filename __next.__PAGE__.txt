@@ -13,7 +13,7 @@ f:I[484,[],"$e"]
 :HL["/Kk-Tour-and-Travels/css/fonts.css","style"]
 :HL["/Kk-Tour-and-Travels/css/style.css","style"]
 8:X
-a:T4b08,
+a:T5e52,
 <a class="skip" href="#journey">Skip to the journey</a>
 
 
@@ -41,7 +41,8 @@ a:T4b08,
 <button class="open-menu" aria-label="Menu" aria-haspopup="dialog" type="button"><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M2 6H22M2 12H22M2 18H22"/></svg></button>
 </header>
 
-<main>
+<main id="main">
+<noscript><style>.journey,.film-btn,.open-menu,[data-route-list],.calc,.hd-story,.sheet,.finale-cta{display:none!important}.rv{opacity:1!important}</style><div class="plain"><h2>Char Dham by road</h2><a href="tel:+916399167668">Call +916399167668</a> · <a href="https://wa.me/916399167668">WhatsApp</a><ol><li>Haridwar → Barkot</li><li>Barkot → Janki Chatti → Barkot</li><li>Barkot → Uttarkashi</li><li>Uttarkashi → Gangotri → Uttarkashi</li><li>Uttarkashi → Guptkashi</li><li>Guptkashi → Sonprayag → Kedarnath</li><li>Kedarnath → Guptkashi</li><li>Guptkashi → Badrinath</li><li>Badrinath → Pipalkoti</li><li>Pipalkoti → Haridwar</li></ol><a href="vehicles-fares/">Compare vehicles</a></div></noscript>
 
 
 <section class="hero hero-d" id="hero" aria-labelledby="h1">
@@ -58,6 +59,7 @@ a:T4b08,
     <p class="lead">Four temples high in the Himalaya, and the stories that have drawn pilgrims for centuries. Ten days by private taxi from Haridwar, or twelve with time to rest.</p>
     <div class="hero-cta">
       <a class="btn btn-cream" href="#journey" id="begin">Begin at Haridwar <svg class="ico" aria-hidden="true"><use href="#i-down"/></svg></a>
+      <button class="route-shortcut" type="button" data-route-list>Route &amp; fare ↗</button>
       <button class="film-btn" type="button" data-film><span class="play" aria-hidden="true"><svg class="ico"><use href="#i-play"/></svg></span><span>Watch the film<small>40 seconds</small></span></button>
     </div>
   </div>
@@ -81,7 +83,7 @@ a:T4b08,
       <button class="hud-y" type="button" data-ymenu="journey" aria-haspopup="dialog" aria-expanded="false"><span class="sr">Change yatra. Now showing: </span><span data-yname>Char Dham</span><svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg></button>
       <span class="hud-day" id="hudDay" aria-hidden="true">The evening before</span>
       <span class="hud-km" aria-hidden="true"><b id="hudKm">0</b> km</span>
-      <span class="hud-route" id="hudRoute" aria-hidden="true">Haridwar</span>
+      <button type="button" class="open-stops" data-route-list>Stops</button><span class="hud-route" id="hudRoute" aria-hidden="true">Haridwar</span>
     </div>
     <div class="tl" id="tl" aria-hidden="true"><div class="tl-line"><i id="tlDone"></i></div><ol id="tlStops"></ol><img class="tl-car" id="tlCar" src="img/golu/car.webp" alt="" width="320" height="361"></div>
     <div class="cards" id="cards"></div>
@@ -121,7 +123,8 @@ a:T4b08,
   <div class="wrap">
     <p class="kicker">Haridwar round trip · Private taxi</p>
     <h2 id="f-h">One vehicle, <em>one written fare.</em></h2>
-    <div class="fare-grid">
+    <p class="alternates"><a href="gangotri-yamunotri-taxi/">Gangotri &amp; Yamunotri</a> · <a href="char-dham-taxi-delhi/">From Delhi</a> · <a href="custom-trip/">Other trips</a></p>
+<div class="fare-grid">
       <form class="calc" id="calc" >
         <p class="step"><i>1</i>Your yatra</p>
         <div class="chips" role="radiogroup" aria-label="Yatra for the fare">
@@ -136,7 +139,7 @@ a:T4b08,
         <p class="step"><i>3</i>Travellers</p>
         <div class="stepper"><button type="button" id="pMinus" aria-label="One fewer traveller"><svg class="ico" aria-hidden="true"><use href="#i-minus"/></svg></button><output id="ppl" aria-live="polite">4 travellers</output><button type="button" id="pPlus" aria-label="One more traveller"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></button></div>
         <p class="caperr" id="capErr" hidden></p>
-        <label class="toggle"><input type="checkbox" id="slow"><span class="sw" aria-hidden="true"></span><span><b>Prefer a gentler pace?</b> Ask for extra time between stops.</span></label>
+        <label class="toggle"><input type="checkbox" id="slow"><span class="sw" aria-hidden="true"></span><span><b>Prefer a gentler pace?</b> <span id="slowText">Allow extra time.</span></span></label>
       </form>
       <aside class="sheet" aria-labelledby="sheetH">
         <img class="sheet-golu" src="img/golu/fare.webp" alt="" width="495" height="720" loading="lazy">
@@ -145,9 +148,9 @@ a:T4b08,
         <p class="sheet-total" id="sheetTotal" aria-live="polite">Estimated fare</p>
 <p class="sheet-note" id="sheetNote">Request a written quote for your travel dates.</p>
 <p class="sheet-note">Budget estimate per vehicle from Haridwar. Peak dates, road closures and route changes can affect the total. Confirm GST and permits in the written quote.</p>
-<dl><dt>What to confirm</dt><dd>Ask for a total covering the taxi, fuel, driver allowance and night halts, tolls, parking and route permits.</dd><dt>Plan separately</dt><dd>Allow separately for hotels, meals, local jeeps, ponies, palkis, porters, helicopter tickets and extra days.</dd></dl>
+<dl><dt>What to confirm</dt><dd>Ask for a total covering the taxi, fuel, driver allowance and night halts, tolls, parking and route permits.</dd><dt>Plan separately</dt><dd>Allow separately for hotels, meals, local jeeps, ponies, palkis, porters, helicopter tickets and extra days.</dd></dl><details class="terms"><summary>Advance, taxes &amp; cancellations</summary><p>Enquiries are free. Confirm the total, payment recipient, advance amount and balance due date in writing before paying. Request a receipt for every payment.</p><p>Call or send a WhatsApp message with your booking reference to change or cancel a trip. Refunds and deductions depend on the terms in your written quote. Confirm the cancellation deadlines, refund timeline and road closure policy before paying.</p><a href="terms-cancellation-refund/">Read booking terms</a></details>
 <a class="btn btn-wa btn-block" href="plan/" id="enqBtn">Add dates &amp; review enquiry →</a>
-<a class="quick" id="quick" href="https://wa.me/916399167668"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg>Ask directly on WhatsApp</a>
+<a class="quick" id="quick" href="https://wa.me/916399167668"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg>Open WhatsApp · flexible dates</a><small class="confirm">Tap Send to reach Anmol Gupta. No booking or payment yet.</small>
 </aside>
     </div>
   </div>
@@ -161,7 +164,7 @@ a:T4b08,
       <h2 id="q-h">Before you <em>decide.</em></h2>
       <img src="img/golu/wink.webp" alt="Golu giving a thumbs up" width="422" height="720" loading="lazy">
     </div>
-    <div class="qa" id="qa"></div>
+    <div class="qa" id="qa"><details><summary>What does the estimate cover?<svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Budget estimate per vehicle from Haridwar. Peak dates, road closures and route changes can affect the total. Ask for a total covering the taxi, fuel, driver allowance and night halts, tolls, parking and route permits. Allow separately for hotels, meals, local jeeps, ponies, palkis, porters, helicopter tickets and extra days. Confirm GST and permits in the written quote.</p></details><details><summary>How do I confirm or cancel?<svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Enquiries are free. Confirm the total, payment recipient, advance amount and balance due date in writing before paying. Request a receipt for every payment. Call or send a WhatsApp message with your booking reference to change or cancel a trip. Refunds and deductions depend on the terms in your written quote. Confirm the cancellation deadlines, refund timeline and road closure policy before paying.</p></details><details><summary>Can my parents take a slower trip?<svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>The 12-day circuit adds a rest in Guptkashi and a return buffer. Consult a doctor about high altitude before travelling. Request boarding and luggage details.</p></details><details><summary>Is registration free?<svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Yes. Each pilgrim must register through Tourist Care Uttarakhand. Never pay an agent for registration.</p></details><details><summary>Can our taxi go to Kedarnath temple?<svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>No. Plan a local transfer from Sonprayag to Gaurikund and then a trek. Check the current traffic arrangements.</p></details><details><summary>Can I reserve helicopter seats here?<svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Only book through IRCTC HeliYatra via the official Tourist Care portal. Beware of unofficial agents. Tickets are separate and availability is never guaranteed.</p></details><details><summary>What if a road closes?<svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Follow local advice. Agree in writing on backup halts, extra-day charges and cancellation terms before paying.</p></details><details><summary>How do I confirm a fare?<svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Share your plan on WhatsApp. Ask for a written total, tax treatment and what is included. Sending an enquiry does not reserve a taxi.</p></details></div>
   </div>
 </section>
 
@@ -184,10 +187,18 @@ a:T4b08,
 <p>Anmol Gupta · Purohit Gali, Hill Bypass Road, Kherkhari, Bhimgoda, Haridwar, Uttarakhand<br><a href="mailto:Harshgrwl18@gmail.com">Harshgrwl18@gmail.com</a></p>
 <nav aria-label="All services"><a href="plan/">Request a fare</a><a href="vehicles-fares/">Compare taxis</a><a href="pickup/">Pickup points</a><a href="senior-citizen-char-dham/">Senior Yatra</a><a href="family-updates/">Family updates</a><a href="char-dham-taxi-haridwar/">Char Dham</a><a href="do-dham-taxi/">Do Dham</a><a href="kedarnath-taxi/">Kedarnath</a><a href="badrinath-taxi/">Badrinath</a><a href="gangotri-yamunotri-taxi/">Gangotri–Yamunotri</a><a href="custom-trip/">Custom Uttarakhand</a><a href="char-dham-taxi-delhi/">From Delhi</a><a href="tempo-traveller-char-dham/">Group trips</a><a href="taxi-hotel-packages/">Hotel requests</a><a href="before-you-go/">Packing list</a><a href="yatra-registration-help/">Registration</a><a href="faq/">FAQs</a><a href="about/">About</a><a href="contact/">Contact</a><a href="terms-cancellation-refund/">Booking terms</a><a href="privacy-policy/">Privacy</a><a href="sources/">Photo credits</a></nav>
 <p class="foot-note">Routes, times and distances are approximate. Confirm access, charges and cancellation terms before paying. Golu is an illustrated guide.</p>
-<p class="foot-credits">Photographs (cropped and colour-graded) from <a href="https://commons.wikimedia.org" target="_blank" rel="noopener">Wikimedia Commons</a>, licensed CC BY-SA: “Ganga aarti of Haridwar” by Swastika Thakur; “Yamunotri shrine” by AaS; “Gangotri temple in evening” by schwiki; “Kedarnath Temple in Rainy season” by Shivam Kumar 766; “Badrinath at night” by Heavren; “Devprayag Confluence Oct 2019” by Ashishjalan8. Relief map rendered from open elevation data. Golu illustrations: AI-generated by the project author.</p>
+<p class="foot-credits"><a href="admin/">Owner access</a></p><p class="foot-credits">Photographs (cropped and colour-graded) from <a href="https://commons.wikimedia.org" target="_blank" rel="noopener">Wikimedia Commons</a>, licensed CC BY-SA: “Ganga aarti of Haridwar” by Swastika Thakur; “Yamunotri shrine” by AaS; “Gangotri temple in evening” by schwiki; “Kedarnath Temple in Rainy season” by Shivam Kumar 766; “Badrinath at night” by Heavren; “Devprayag Confluence Oct 2019” by Ashishjalan8. Relief map rendered from open elevation data. Golu illustrations: AI-generated by the project author.</p>
   </div>
 </footer>
 
+<dialog id="routeDetails" class="dlg route-details" aria-labelledby="routeSummary">
+<button class="dlg-x" type="button" data-close aria-label="Close itinerary"><svg class="ico"><use href="#i-x"/></svg></button>
+<p class="kicker">Haridwar round trip</p><h3 id="routeSummary"></h3>
+<p id="routePrice"></p>
+<a class="btn btn-wa" href="#fare">Edit trip &amp; fare</a>
+<p class="hint">Jump to a stop</p><div id="jumpStops"></div>
+<ol id="routeList"></ol><p id="routeLimits"></p>
+</dialog>
 <dialog class="dlg film" id="filmDlg" aria-label="The journey film">
   <button class="dlg-x" type="button" data-close aria-label="Close the film"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>
   <iframe id="filmFrame" title="The Char Dham journey, a 40-second film" loading="lazy"></iframe>
@@ -201,7 +212,7 @@ a:T4b08,
   <p class="lg-text" id="lgText"></p>
   <p class="lg-src" id="lgSrc"></p>
 </dialog><div class="toast" id="toast" role="status" aria-live="polite"></div><dialog class="dlg guide-menu"><button class="dlg-x" type="button" data-close aria-label="Close"><svg class="ico"><use href="#i-x"/></svg></button><h3>Plan your yatra</h3><nav><a href="#journey">The journey</a><a href="#fare">Get fare</a><a href="#trust">For families</a><a href="#faq">Questions</a></nav><nav aria-label="All services"><a href="plan/">Request a fare</a><a href="vehicles-fares/">Compare taxis</a><a href="pickup/">Pickup points</a><a href="senior-citizen-char-dham/">Senior Yatra</a><a href="family-updates/">Family updates</a><a href="char-dham-taxi-haridwar/">Char Dham</a><a href="do-dham-taxi/">Do Dham</a><a href="kedarnath-taxi/">Kedarnath</a><a href="badrinath-taxi/">Badrinath</a><a href="gangotri-yamunotri-taxi/">Gangotri–Yamunotri</a><a href="custom-trip/">Custom Uttarakhand</a><a href="char-dham-taxi-delhi/">From Delhi</a><a href="tempo-traveller-char-dham/">Group trips</a><a href="taxi-hotel-packages/">Hotel requests</a><a href="before-you-go/">Packing list</a><a href="yatra-registration-help/">Registration</a><a href="faq/">FAQs</a><a href="about/">About</a><a href="contact/">Contact</a><a href="terms-cancellation-refund/">Booking terms</a><a href="privacy-policy/">Privacy</a><a href="sources/">Photo credits</a></nav></dialog>9:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[[["$","link",null,{"rel":"stylesheet","href":"/Kk-Tour-and-Travels/css/fonts.css","precedence":"base"}],["$","link",null,{"rel":"stylesheet","href":"/Kk-Tour-and-Travels/css/style.css","precedence":"base"}],["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"TaxiService\",\"name\":\"Char Dham Taxi\",\"url\":\"https://harshaggarwal18.github.io/Kk-Tour-and-Travels\",\"telephone\":\"+916399167668\",\"areaServed\":\"Uttarakhand, India\",\"email\":\"Harshgrwl18@gmail.com\",\"address\":\"Purohit Gali, Hill Bypass Road, Kherkhari, Bhimgoda, Haridwar, Uttarakhand\"}"}}],["$","div",null,{"dangerouslySetInnerHTML":{"__html":"$a"}}],"$Lb"],null,"$Lc"]}],"p":"$@d","v":null,"s":"$8"}}]]
-0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[null,["$","html",null,{"lang":"en","children":["$","body",null,{"children":["$","$L2",null,{"parallelRouterKey":"children","template":["$","$L3",null,{}],"notFound":[["$","section",null,{"className":"shell content","children":[["$","h1",null,{"children":"We missed a turn."}],["$","$L6",null,{"className":"textlink","href":"/","children":"Back to the journey"}]]}],[]]}]}]}]]}],"p":"$@7","v":null,"s":"$8"},"c":"$Q9"},"h":{"r":["$","$1","h",{"children":[null,["$","$Lf",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L11",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$12",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Char Dham Yatra by private taxi from Haridwar | Char Dham Taxi"}],["$","meta","1",{"name":"description","content":"Follow the four shrines day by day. Choose a private taxi, compare travel times and request a written fare for your family from Haridwar."}],["$","link","2",{"rel":"canonical","href":"https://harshaggarwal18.github.io/Kk-Tour-and-Travels/"}],["$","meta","3",{"property":"og:title","content":"Char Dham, apni raftaar se. | Char Dham Taxi"}],["$","meta","4",{"property":"og:description","content":"Four temples and the road from Haridwar."}],["$","meta","5",{"property":"og:url","content":"https://harshaggarwal18.github.io/Kk-Tour-and-Travels/"}],["$","meta","6",{"property":"og:image","content":"https://harshaggarwal18.github.io/Kk-Tour-and-Travels/share.jpg"}],["$","meta","7",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","8",{"name":"twitter:title","content":"Char Dham Yatra by private taxi from Haridwar | Char Dham Taxi"}],["$","meta","9",{"name":"twitter:description","content":"Follow the four shrines day by day. Choose a private taxi, compare travel times and request a written fare for your family from Haridwar."}],["$","meta","10",{"name":"twitter:image","content":"https://harshaggarwal18.github.io/Kk-Tour-and-Travels/share.jpg"}],["$","link","11",{"rel":"icon","href":"/Kk-Tour-and-Travels/icon.svg?954a707d8ccebba8","type":"image/svg+xml","sizes":"any"}],["$","$L13","12",{}]]}]}],null]}],null]}],"p":"$@14","v":null,"s":"$8"}},"u":"$@15","b":"uA2kbCQnaisJbU8Z-c30W"}
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[null,["$","html",null,{"lang":"en","children":["$","body",null,{"children":["$","$L2",null,{"parallelRouterKey":"children","template":["$","$L3",null,{}],"notFound":[["$","section",null,{"className":"shell content","children":[["$","h1",null,{"children":"We missed a turn."}],["$","$L6",null,{"className":"textlink","href":"/","children":"Back to the journey"}]]}],[]]}]}]}]]}],"p":"$@7","v":null,"s":"$8"},"c":"$Q9"},"h":{"r":["$","$1","h",{"children":[null,["$","$Lf",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L11",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$12",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Char Dham Yatra by private taxi from Haridwar | Char Dham Taxi"}],["$","meta","1",{"name":"description","content":"Follow the four shrines day by day. Choose a private taxi, compare travel times and request a written fare for your family from Haridwar."}],["$","link","2",{"rel":"canonical","href":"https://harshaggarwal18.github.io/Kk-Tour-and-Travels/"}],["$","meta","3",{"property":"og:title","content":"Char Dham, apni raftaar se. | Char Dham Taxi"}],["$","meta","4",{"property":"og:description","content":"Four temples and the road from Haridwar."}],["$","meta","5",{"property":"og:url","content":"https://harshaggarwal18.github.io/Kk-Tour-and-Travels/"}],["$","meta","6",{"property":"og:image","content":"https://harshaggarwal18.github.io/Kk-Tour-and-Travels/share.jpg"}],["$","meta","7",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","8",{"name":"twitter:title","content":"Char Dham Yatra by private taxi from Haridwar | Char Dham Taxi"}],["$","meta","9",{"name":"twitter:description","content":"Follow the four shrines day by day. Choose a private taxi, compare travel times and request a written fare for your family from Haridwar."}],["$","meta","10",{"name":"twitter:image","content":"https://harshaggarwal18.github.io/Kk-Tour-and-Travels/share.jpg"}],["$","link","11",{"rel":"icon","href":"/Kk-Tour-and-Travels/icon.svg?954a707d8ccebba8","type":"image/svg+xml","sizes":"any"}],["$","$L13","12",{}]]}]}],null]}],null]}],"p":"$@14","v":null,"s":"$8"}},"u":"$@15","b":"fHrlV8roojNG_IinhvVXh"}
 16:"static/chunks/app/page-547e0aa36b0ee4a5.js"
 17:I[2593,["974","$16"],""]
 18:I[484,[],"OutletBoundary"]

@@ -1,4 +1,5 @@
 import "./data.js";
+import {plan,keys,limits} from "./routes.js";
 // Char Dham Taxi — final design (developed from direction 5D, "Darshan first"). Built on v4 "follow the road". No libraries.
 // 1. MapView: the relief map with a camera (pan/zoom), roads, pins and Golu's car.
 // 2. Hero: the four temples, one photograph at a time; the yatra is chosen at Haridwar.
@@ -57,6 +58,45 @@ const DHAM = {
   home: { name: 'Ghar wapas', deva: 'घर वापसी', place: 'Haridwar', photo: 'devprayag', golu: 'laugh',
     tag: 'With stories for a lifetime.', say: 'Yatra poori! Ab ghar pe sabko kahaniyan sunaiye.' },
 };
+
+// Turn the shared day plan into road and arrival scenes.
+function syncRoute(key,extra=0){
+  const y=YATRAS[key], rows=plan(key,y.days+extra);
+  y.stops=[];y.beats=[];y.km=0;y.duration=rows.length;y.rows=rows;
+  function arrive(key,day){
+    y.stops.push([DHAM[key].place,y.km]);
+    y.beats.push({t:'arrive',day,key,km:y.km});
+  }
+  arrive('haridwar','The evening before');
+  let j=0;
+  const road=(row,km,from,to,note,time)=>{
+    const geometry=y.geometry[j++];
+    y.beats.push({...geometry,t:'drive',from,to,day:'Day '+row.day,note,time,km:[y.km,y.km+km]});
+    y.km+=km;
+  };
+  for(const row of rows){
+    const {id,day,km,time,note,title}=row;
+    if(!km){
+      const where=id==='rest'?'Guptkashi':'Haridwar';
+      const point=MAP.places[where];
+      y.beats.push({t:'drive',parts:[{pts:[point,point],walk:false}],km:[y.km,y.km],day:'Day '+day,from:where,to:id==='rest'?'Rest day':'Reserve day',time,note,golu:'chai',say:'Aaj thoda aaram.'});
+      continue;
+    }
+    const path=title.split(' → ');
+    if(id==='yam'||id==='gan'){
+      const shrine=id==='yam'?'Yamunotri':'Gangotri';
+      road(row,km/2,path[0],shrine,id==='yam'?'Taxi to Janki Chatti. Allow about 6 km each way on the trail.':'Walk from the permitted drop near Gangotri.','outbound');
+      arrive(shrine.toLowerCase(),'Day '+day);
+      road(row,km/2,shrine,path[0],id==='yam'?'Walk back to Janki Chatti and meet the taxi. Sleep in Barkot.':'Return via Harsil. Stop earlier if daylight runs short.','return');
+    } else {
+      road(row,km,path[0],path.at(-1),note,time);
+      if(id==='up')arrive('kedarnath','Day '+day);
+      if(id==='bad'||id==='last')arrive('badrinath','Day '+day);
+    }
+  }
+  arrive('home','Day '+rows.length);
+}
+Object.keys(YATRAS).forEach(k=>syncRoute(k));
 
 // ---------- 1. MapView ----------
 class MapView {
@@ -173,13 +213,29 @@ const cloneBeats = key => YATRAS[key].beats.map(b => b.t === 'drive' ? { ...b, p
 
 // ---------- state shared by hero, journey and fare ----------
 const S = { yatra: 'char', car: 1, ppl: 4, slow: false };
+try{
+ const saved=JSON.parse(sessionStorage.getItem('yatra-selection'));
+ if(saved && Object.hasOwn(YATRAS,saved.yatra)&& Number.isInteger(saved.car)&&$$('[name=car]')[saved.car] && Number.isInteger(saved.ppl)&&saved.ppl>=1&&saved.ppl<=+$$('[name=car]')[saved.car].dataset.cap){
+   Object.assign(S,{yatra:saved.yatra,car:saved.car,ppl:saved.ppl,slow:saved.slow===true});
+ }
+}catch{}
+$('#slow').checked=S.slow;$$('[name=car]')[S.car].checked=true;
 const listeners = [];
 function setYatra(key, from) {
-  if (S.yatra === key && from !== 'init') return;
+  if (S.yatra === key && from !== 'init' && from !== 'fare') return;
+  const anchor=$('#fare');
+  const keep=from==='fare';
+  const y=anchor.getBoundingClientRect().top;
   S.yatra = key;
+  Object.keys(YATRAS).forEach(k=>syncRoute(k,S.slow?YATRAS[k].rest:0));
   $$('input[name=yatra]').forEach(i => { i.checked = i.value === key; });
   $$('input[name=fy]').forEach(i => { i.checked = i.value === key; });
   listeners.forEach(f => f(key, from));
+  if(keep){
+    // Anchor to the actual control section after layout, never to the old scroll offset.
+    const delta=anchor.getBoundingClientRect().top-y;
+    if(Math.abs(delta)>.5)scrollBy({top:delta,behavior:'instant'});
+  }
 }
 
 // ---------- header ----------
@@ -189,7 +245,7 @@ addEventListener('scroll', onHead, { passive: true }); onHead();
 
 // ---------- toast ----------
 const toastEl = $('#toast'); let toastT = 0;
-function toast(msg) { toastEl.textContent = msg; toastEl.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => toastEl.classList.remove('on'), 2800); }
+function toast(msg) { toastEl.textContent = msg; toastEl.classList.add('sr'); clearTimeout(toastT); toastT = setTimeout(() => toastEl.classList.remove('on'), 2800); }
 
 // ---------- route sketches: every yatra drawn small, in the same frame, so the shapes can be compared ----------
 const SKETCH_BOX = (() => {
@@ -219,7 +275,7 @@ const ymenu = (() => {
   el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Choose your yatra');
   el.innerHTML = '<p class="ym-h">Choose your yatra</p>' + Object.keys(YATRAS).map(k => {
     const y = YATRAS[k];
-    return `<button type="button" class="ym-o" data-y="${k}" aria-pressed="false">${sketch(k)}<span><b>${y.name}</b><small>${y.sub} · ${y.days} days · ~${num(y.km)} km</small></span></button>`;
+    return `<button type="button" class="ym-o" data-y="${k}" aria-pressed="false">${sketch(k)}<span><b>${y.name}</b><small>${y.sub} · ${y.duration} days · ~${num(y.km)} km</small></span></button>`;
   }).join('');
   document.body.appendChild(el);
   let opener = null, then = null;
@@ -266,7 +322,7 @@ function chooseYatra(k, mode) {
   const j = $('#journey').getBoundingClientRect();
   if (mode === 'journey' || (mode === 'auto' && j.top < innerHeight * .5 && j.bottom > 0)) scrollTo({ top: $('#journey').offsetTop, behavior: 'auto' });
   const y = YATRAS[k];
-  toast(`Now showing ${y.name}: ${y.days} days, about ${num(y.km)} km`);
+  toast(`Now showing ${y.name}: ${y.duration} days, about ${num(y.km)} km`);
 }
 // every place that names the chosen yatra
 listeners.push(k => { $$('[data-yname]').forEach(e => { e.textContent = YATRAS[k].name; }); });
@@ -344,7 +400,7 @@ listeners.push(k => { $$('[data-yname]').forEach(e => { e.textContent = YATRAS[k
 // the question at Haridwar: where to, tomorrow?
 function pickHTML() {
   return `<div class="c-pick" role="group" aria-label="Choose your yatra"><p class="c-q">Kal kahan chalein?<span>Where to, tomorrow?</span></p><div class="c-opts">${
-    Object.keys(YATRAS).map(k => `<button type="button" data-pick="${k}" aria-pressed="${k === S.yatra}">${sketch(k, 56, 38)}<span><b>${YATRAS[k].name}</b><small>${YATRAS[k].days} days<span> · ~${num(YATRAS[k].km)} km</span></small></span></button>`).join('')
+    Object.keys(YATRAS).map(k => `<button type="button" data-pick="${k}" aria-pressed="${k === S.yatra}">${sketch(k, 56, 38)}<span><b>${YATRAS[k].name}</b><small>${YATRAS[k].duration} days<span> · ~${num(YATRAS[k].km)} km</span></small></span></button>`).join('')
   }</div></div>`;
 }
 document.addEventListener('click', e => {
@@ -373,12 +429,12 @@ const J = (() => {
       c.innerHTML = `<p class="c-kick">${b.day} · On the road</p><h3>${b.from} <em>→</em> ${b.to}</h3>
         <div class="c-meta"><span>${num(b.km[1] - b.km[0])} km</span><span>${b.time}</span></div>
         <p class="c-note">${b.note}</p>
-        <div class="c-golu"><img data-src="${golu(b.golu)}" alt=""${gwh(b.golu)}><p>“${b.say}”</p></div>`;
+        <div class="c-golu"><img data-src="${golu(b.golu)}" alt=""${gwh(b.golu)}><p><span lang="hi-Latn">“${b.say}”</span></p></div>`;
     } else {
       const d = DHAM[b.key];
       c.className = 'card c-arrive';
       const stats = b.key === 'home'
-        ? [[`${Y.days} days`, 'on the road'], [`~${num(b.km)} km`, 'from Haridwar and back'], [`${Y.stops.length - 2}`, Y.stops.length - 2 === 1 ? 'dham' : 'dhams']]
+        ? [[`${Y.duration} days`, 'on the road'], [`~${num(b.km)} km`, 'from Haridwar and back'], [`${Y.stops.length - 2}`, Y.stops.length - 2 === 1 ? 'dham' : 'dhams']]
         : d.stats.concat(b.key === 'haridwar' ? [] : [[b.day, 'of your yatra']]);
       c.innerHTML = `<p class="c-deva" lang="hi">${d.deva}</p><h3>${d.name}</h3><p class="c-tag">${b.key === 'haridwar' ? b.day + ' · ' : ''}${d.tag}</p>
         ${b.key === 'haridwar' ? pickHTML() : `<div class="c-stats">${stats.map(s => `<div><b>${s[0]}</b><span>${s[1]}</span></div>`).join('')}</div>`}
@@ -396,7 +452,7 @@ const J = (() => {
     photos.appendChild(p); return p;
   }
   function build(key) {
-    const before = sec.offsetHeight, below = sec.getBoundingClientRect().bottom < 0;
+    const before = sec.getBoundingClientRect().bottom;
     Y = YATRAS[key];
     mv.route.textContent = ''; cards.textContent = ''; photos.textContent = '';
     beats = cloneBeats(key);
@@ -420,12 +476,32 @@ const J = (() => {
       : `<li>${DHAM[b.key].name}: ${DHAM[b.key].tag}${DHAM[b.key].legend ? ' ' + DHAM[b.key].legend : ''}</li>`).join('');
     cur = curCard = -1; lastKm = lastTlKm = -1;
     size();
-    if (below) scrollBy(0, sec.offsetHeight - before);
+    if (before < 0) scrollBy({top:sec.getBoundingClientRect().bottom-before,behavior:"instant"});
+    const list=$('#routeList');
+    list.innerHTML=Y.rows.map(row=>`<li><b>Day ${row.day} · ${row.title}</b><br>${row.km?'~'+row.km+' km · ':''}${row.time}<br>${row.note}</li>`).join('');
+    $('#routeSummary').textContent=Y.name+' · '+Y.duration+' days · ~'+num(Y.km)+' km by road';
+    $('#routeLimits').textContent=limits;
+    $('#jumpStops').innerHTML=beats.map((b,i)=>b.t==='arrive'?`<button type="button" data-stop="${i}">${b.key==='home'?'Home':DHAM[b.key].name}</button>`:'').join('');
+    $$('.ym-o').forEach(el=>{const y=YATRAS[el.dataset.y];el.querySelector('small').textContent=y.sub+' · '+y.duration+' days · ~'+num(y.km)+' km'});
+    $$('#tlStops li').forEach((li,j)=>{
+      const index=beats.indexOf(beats.filter(b=>b.t==='arrive')[j]);
+      li.dataset.stop=index;li.setAttribute('title',Y.stops[j][0]);
+    });
     frame();
   }
+  document.addEventListener('click',e=>{
+    const target=e.target.closest('[data-stop]');
+    if(!target)return;
+    const beat=beats[+target.dataset.stop];
+    if(!beat)return;
+    $('#routeDetails').close();
+    scrollTo({top:sec.offsetTop+(beat.u0+beat.lu*.53)*track/totalU,behavior:'instant'});
+    requestAnimationFrame(()=>{frame();beat.card.tabIndex=-1;beat.card.focus({preventScroll:true})});
+  });
+  let track=0;
   function size() {
     mv.measure();
-    $('#steps').style.height = Math.round(totalU * innerHeight) + 'px';
+    track=Math.round(totalU*innerHeight);$('#steps').style.height=track+'px';
     beats.forEach((b, i) => {
       b.camEnd = b.t === 'drive' ? mv.fit(b.bbox, region()) : mv.close(DHAM[b.key].place, region(), 2.4);
     });
@@ -440,7 +516,7 @@ const J = (() => {
   function frame() {
     if (!beats.length) return;
     const r = sec.getBoundingClientRect(), vh = innerHeight;
-    const u = clamp(-r.top / vh, 0, totalU - 1e-4);
+    const u = clamp(-r.top * totalU / track, 0, totalU - 1e-4);
     let i = beats.findIndex(b => u < b.u0 + b.lu); if (i < 0) i = beats.length - 1;
     // fetch photos and poses for this step and the next two, once the journey is near
     if (r.top < vh * .9) for (let j = Math.max(0, i - 1); j <= Math.min(beats.length - 1, i + 2); j++) { wake(beats[j].card); if (beats[j].ph) wake(beats[j].ph); }
@@ -454,6 +530,7 @@ const J = (() => {
       if (j <= i) { carPt = bb._st.head; dir = bb._st.dir; }
     });
     mv.carAt(carPt || MAP.places.Haridwar, dir);
+    mv.car.style.visibility = b.t==='drive' && b.parts.some(p=>p.walk && b.len*driveProg(t)>=p.off && b.len*driveProg(t)<=p.off+p.len) ? 'hidden' : '';
     mv.set(camFor(i, t));
     // the place being driven to pulses
     const target = b.t === 'drive' ? b.to : DHAM[b.key].place;
@@ -475,8 +552,10 @@ const J = (() => {
     let ci = i;
     if (b.t === 'arrive' && i > 0 && t < .16) ci = i - 1;
     if (b.t === 'arrive' && i < beats.length - 1 && t > .9) ci = -1;
-    if (ci !== curCard) {
-      beats.forEach((bb, j) => { const on = j === ci; bb.card.classList.toggle('on', on); bb.card.setAttribute('aria-hidden', on ? 'false' : 'true'); bb.card.inert = !on; });
+    const compact=matchMedia('(max-height:500px) and (orientation:landscape)').matches;
+    if (ci !== curCard || beats[0].card.dataset.compact!==String(compact)) {
+    beats[0].card.dataset.compact=String(compact);
+      beats.forEach((bb, j) => { const on = j === ci; bb.card.classList.toggle('on', on); bb.card.setAttribute('aria-hidden', on||compact ? 'false' : 'true'); bb.card.inert = !on&&!compact; if(compact)wake(bb.card); });
       curCard = ci;
     }
     // HUD and timeline
@@ -502,8 +581,15 @@ const J = (() => {
   addEventListener('scroll', onScroll, { passive: true });
   let lastW = innerWidth, lastH = innerHeight;
   addEventListener('resize', () => {
-    if (innerWidth === lastW && Math.abs(innerHeight - lastH) < 120) return; // ignore phone URL-bar jiggle
-    lastW = innerWidth; lastH = innerHeight; size(); beats.forEach(b => { b._p = -1; }); curCard = -1; frame();
+    const old=sec.getBoundingClientRect();
+    const fraction=-old.top/track;
+    if(innerWidth===lastW && Math.abs(innerHeight-lastH)<120){
+      mv.measure();frame();return;
+    }
+    lastW = innerWidth; lastH = innerHeight; size();
+    if(fraction>0&&fraction<1)scrollTo({top:sec.offsetTop+fraction*track,behavior:'instant'});
+    else if(old.bottom<0)scrollBy({top:sec.getBoundingClientRect().bottom-old.bottom,behavior:'instant'});
+    beats.forEach(b => { b._p = -1; }); curCard = -1; frame();
   });
   listeners.push(key => build(key));
   cards.addEventListener('click', e => { const k = e.target.closest('[data-legend]'); if (k) openLegend(k.dataset.legend); });
@@ -529,7 +615,8 @@ function openLegend(key) {
   const cap = $('#capErr');
   function render(){
     const y = YATRAS[S.yatra];
-    const days = y.days + (S.slow ? y.rest : 0);
+    const days = y.duration;
+    try{sessionStorage.setItem('yatra-selection',JSON.stringify(S))}catch{}
     const car = cars[S.car];
     const name = car.parentElement.querySelector('b').textContent;
     const people = S.ppl + (S.ppl === 1 ? ' traveller' : ' travellers');
@@ -538,7 +625,9 @@ function openLegend(key) {
     const amount = n => '₹' + (days * Number(n)).toLocaleString('en-IN');
     const estimate = +car.dataset.low ? amount(car.dataset.low) + ' – ' + amount(car.dataset.high) : '';
     $('#sheetTotal').textContent = estimate || 'Quote on request';
-    $('#sheetNote').textContent = (estimate ? 'Estimated total · ' : 'Haridwar round trip · ') + (S.slow ? 'including extra rest time' : 'standard pace') + '.';
+    $('#sheetNote').textContent = (estimate ? 'Estimate per vehicle · '+amount(+car.dataset.low/days)+' – '+amount(+car.dataset.high/days)+' per day × '+days+' days. ' : 'Haridwar round trip. ') + (S.slow ? y.rows.filter(r=>!r.km).map(r=>'Day '+r.day+' · '+r.title).join(' · ')+' (included in estimate).' : 'Standard pace.');
+    $('#routePrice').textContent=name+' · '+people+' · '+(estimate||'Request a quote');
+    $('#slowText').textContent='Add '+y.rest+' day'+(y.rest>1?'s':'')+' for '+(S.yatra==='char'?'rest in Guptkashi and a return buffer':S.yatra==='bad'?'a return buffer':'rest in Guptkashi')+(estimate?' · +₹'+(+car.dataset.low*y.rest).toLocaleString('en-IN')+'–₹'+(+car.dataset.high*y.rest).toLocaleString('en-IN'):'');
     $('#ppl').textContent = people;
     $('#pMinus').disabled = S.ppl === 1;
     $('#pPlus').disabled = S.ppl === +cars.at(-1).dataset.cap;
@@ -557,12 +646,18 @@ function openLegend(key) {
     render();
   }
   cars.forEach(i=>i.addEventListener('change',()=>select(i)));
-  $('#slow').addEventListener('change',e=>{S.slow=e.target.checked;render()});
-  function step(by){S.ppl=clamp(S.ppl+by,1,+cars.at(-1).dataset.cap);select(cars[S.car])}
+  $('#slow').addEventListener('change',e=>{S.slow=e.target.checked;setYatra(S.yatra,'fare')});
+  function step(by){
+    const n=clamp(S.ppl+by,1,+cars.at(-1).dataset.cap);
+    if(n>+cars[S.car].dataset.cap && !confirm('For '+n+' travellers, switch to '+cars.find(c=>+c.dataset.cap>=n).parentElement.querySelector('b').textContent+' and update your estimate?'))return;
+    S.ppl=n;select(cars[S.car])
+  }
   $('#pMinus').addEventListener('click',()=>step(-1));
   $('#pPlus').addEventListener('click',()=>step(1));
   listeners.push(render);
 })();
+$$('[data-route-list]').forEach(b=>b.addEventListener('click',()=>$('#routeDetails').showModal()));
+$('#routeDetails a').addEventListener('click',()=>$('#routeDetails').close());
 const menu = $('.guide-menu');
 $('.open-menu').addEventListener('click',()=>menu.showModal());
 menu.addEventListener('click',e=>{if(e.target.closest('a'))menu.close()});
@@ -576,23 +671,11 @@ $$('dialog').forEach(d => {
   d.addEventListener('click', e => { if (e.target === d || e.target.closest('[data-close]')) d.close(); });
 });
 
-// ---------- questions ----------
-const QA = [
-  ['Is the written total the final price?', 'Ask for a breakdown of fuel, parking, tolls, driver expenses, GST and extra days. Confirm the final total in writing. What you choose on the way — pony, palki, helicopter, rooms and meals — is paid separately.'],
-  ['Can my parents, over 60, do this yatra?', 'Many do. Add the rest days, get a check-up before you go, and use a pony or palki for the walks to Yamunotri and Kedarnath. Ask their doctor about the altitude: Kedarnath is at about 3,583 metres.'],
-  ['Which car is best for parents?', 'For four people, an Ertiga or Innova Crysta: the seats are higher, so getting in and out is easier, and there is room for luggage and a walking stick.'],
-  ['Do you drive at night?', 'Plan daylight drives and confirm timings before departure. Road restrictions and weather can change the overnight halt.'],
-  ['How do we book the helicopter to Kedarnath?', 'Only on IRCTC HeliYatra, the official booking site. Fake helicopter websites and agents cheat pilgrims every season.'],
-  ['Is registration compulsory?', 'Yes. Every pilgrim must register for the yatra with the Uttarakhand government before travelling. Use the official Tourist Care Uttarakhand portal for dates and registration.'],
-  ['What if a road closes?', 'Landslides can close roads, especially in the rains. Follow local instructions and agree on any extra charges in writing. The plan with rest days keeps a spare day for this.'],
-];
-$('#qa').innerHTML = QA.map(([q, a]) => `<details><summary>${q}<svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>${a}</p></details>`).join('');
-
 // ---------- reveal on scroll ----------
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' });
 $$('.rv').forEach(e => io.observe(e));
 
 // ---------- start ----------
-setYatra('char', 'init');
+setYatra(S.yatra, 'init');
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => J.frame());
 })();

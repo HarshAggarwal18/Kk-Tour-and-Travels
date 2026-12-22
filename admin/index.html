@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  /><meta name="robots" content="noindex,nofollow" /><title>
+    Owner access · Taxi settings
+  </title>
+  <style>
+    body {
+      margin: auto;
+      padding: 6vh 6vw;
+      max-width: 680px;
+      background: #fffbf1;
+      color: #123b33;
+      font: 17px/1.6 system-ui;
+    }
+    h1 {
+      font: normal 44px Georgia;
+      margin: 25px 0;
+    }
+    a {
+      color: #065843;
+    }
+    section {
+      background: #eff6ec;
+      padding: 22px;
+      border-radius: 18px;
+    }
+    input,
+    select,
+    textarea,
+    button,
+    .go {
+      display: block;
+      font: inherit;
+      width: 100%;
+      padding: 11px;
+      box-sizing: border-box;
+      border: 1px solid #739487;
+      margin: 6px 0 15px;
+      border-radius: 9px;
+    }
+    button,
+    .go {
+      background: #075e47;
+      color: white;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    li {
+      margin-bottom: 12px;
+    }
+  </style>
+  <main>
+    <a href="../">← Website</a>
+    <h1>Business settings</h1>
+    <p>
+      Prepare an update here. Publishing requires the owner’s GitHub account.
+      All published values and workflow inputs are public. Never enter passwords
+      or customer details.
+    </p>
+    <section>
+      <label>Setting<select id="field"></select></label
+      ><label>New public value<textarea id="value" rows="3"></textarea></label>
+      <p id="tip"></p>
+      <button id="copy">Copy value</button><span role="status" id="msg"></span>
+    </section>
+    <ol>
+      <li>Copy the value above. Sign into GitHub as HarshAggarwal18.</li>
+      <li>
+        Open the publisher, choose <b>Run workflow</b> on <b>gh-pages</b>, select
+        <strong id="key"></strong> and paste your value.
+      </li>
+      <li>
+        Run the workflow once. Wait for a green check and the Pages deployment,
+        then refresh the site and verify the change.
+      </li>
+    </ol>
+    <a
+      class="go"
+      target="_blank"
+      rel="noopener"
+      href="https://github.com/HarshAggarwal18/Kk-Tour-and-Travels/actions/workflows/settings.yml"
+      >Open GitHub publisher ↗</a
+    >
+    <a
+      href="https://github.com/HarshAggarwal18/Kk-Tour-and-Travels/edit/main/data/business.json"
+      >Edit several settings on main, then run republish on gh-pages</a
+    >
+  </main>
+  <script>
+    const get = (id) => document.getElementById(id);
+    fetch("../business.json", { cache: "no-store" })
+      .then((r) => r.json())
+      .then((data) => {
+        data.fleet.forEach(({ name, max, low, high }, i) => {
+          data["vehicle" + (i + 1)] = [low, high, max, name].join(",");
+        });
+        delete data.fleet;
+        for (let k of Object.keys(data))
+          get("field").add(
+            new Option(
+              k +
+                (k.startsWith("vehicle")
+                  ? " · " + data[k].split(",").pop()
+                  : ""),
+              k,
+            ),
+          );
+        get("field").onchange = () => {
+          let k = get("field").value;
+          get("value").value = data[k];
+          get("key").textContent = k;
+          get("msg").textContent = "";
+          get("tip").textContent = k.startsWith("vehicle")
+            ? "Daily minimum, daily maximum, traveller capacity, vehicle name. Use whole rupees without thousands separators."
+            : k === "showPrices"
+              ? "Enter true or false."
+              : ["phone", "whatsapp"].includes(k)
+                ? "Include country code, digits only. Update each number separately."
+                : "";
+        };
+        get("field").onchange();
+        get("copy").onclick = async () => {
+          try {
+            await navigator.clipboard.writeText(get("value").value);
+            get("msg").textContent = "Copied. Continue on GitHub.";
+          } catch {
+            get("value").select();
+            get("msg").textContent = "Copy the selected value.";
+          }
+        };
+      })
+      .catch(
+        () =>
+          (get("msg").textContent =
+            "Refresh to reload current settings or edit on GitHub."),
+      );
+  </script>
+</html>

@@ -1,0 +1,23 @@
+{
+  "name": "Char Dham Taxi",
+  "contact": "Anmol Gupta",
+  "address": "Purohit Gali, Hill Bypass Road, Kherkhari, Bhimgoda, Haridwar, Uttarakhand",
+  "email": "Harshgrwl18@gmail.com",
+  "phone": "916399167668",
+  "whatsapp": "916399167668",
+  "lead": "Four temples high in the Himalaya, and the stories that have drawn pilgrims for centuries. Ten days by private taxi from Haridwar, or twelve with time to rest.",
+  "showPrices": true,
+  "note": "Budget estimate per vehicle from Haridwar. Peak dates, road closures and route changes can affect the total.",
+  "gst": "Confirm GST and permits in the written quote.",
+  "includes": "Ask for a total covering the taxi, fuel, driver allowance and night halts, tolls, parking and route permits.",
+  "excludes": "Allow separately for hotels, meals, local jeeps, ponies, palkis, porters, helicopter tickets and extra days.",
+  "payment": "Enquiries are free. Confirm the total, payment recipient, advance amount and balance due date in writing before paying. Request a receipt for every payment.",
+  "cancellation": "Call or send a WhatsApp message with your booking reference to change or cancel a trip. Refunds and deductions depend on the terms in your written quote. Confirm the cancellation deadlines, refund timeline and road closure policy before paying.",
+  "fleet": [
+    { "name": "Dzire / Etios", "max": 3, "low": 3000, "high": 3500 },
+    { "name": "Ertiga", "max": 5, "low": 4000, "high": 4800 },
+    { "name": "Innova Crysta", "max": 6, "low": 5000, "high": 5500 },
+    { "name": "Tempo Traveller 12", "max": 11, "low": 7000, "high": 8000 },
+    { "name": "Tempo Traveller 17", "max": 16, "low": 8000, "high": 9000 }
+  ]
+}
