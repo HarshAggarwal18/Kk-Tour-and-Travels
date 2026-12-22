@@ -49,7 +49,7 @@ export function More({
   children: React.ReactNode;
 }) {
   return (
-    <Link className="textlink" href={"/" + to + "/"}>
+    <Link className="textlink" href={"/" + to + (to.includes("?") ? "" : "/")}>
       {children}
       <ArrowRight />
     </Link>

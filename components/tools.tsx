@@ -1,7 +1,7 @@
 "use client";
 import { useState, useRef } from "react";
 import { X, ArrowRight, Menu } from "lucide-react";
-import { fleet, range, site, trips, itinerary } from "../data/site";
+import { fleet, site, trips, itinerary } from "../data/site";
 import { Art, Quote, Panel, More, Rail } from "./ui";
 import { useSearchParams } from "next/navigation";
 export function MobileMenu({ children }: { children: React.ReactNode }) {
@@ -125,8 +125,8 @@ export function Fares() {
         </h1>
         <Pace days={days} change={set} />
         <p>
-          Illustrative regular-season totals. {site.gst}. Request separate
-          May–June pricing.
+          Choose a vehicle to request a whole-trip quote. Rates depend on the
+          dates, itinerary and luggage.
         </p>
         <div className="vehicles">
           {fleet.map((f, i) => (
@@ -135,10 +135,7 @@ export function Fares() {
                 {f.name}
                 <small>Up to {f.max} people</small>
               </span>
-              <span>
-                {days === 12 ? "Ask for fare" : range(i)}
-                {days !== 12 && <small>{range(i, days)} / day</small>}
-              </span>
+              <span>Request fare →</span>
             </More>
           ))}
         </div>
@@ -147,12 +144,12 @@ export function Fares() {
         <section>
           <Art id="a10" />
           <h3>Your taxi budget</h3>
-          <p>Confirm the full circuit, not just the daily rate.</p>
+          <p>Request a total for all {days} days.</p>
         </section>
         <div>
           <h3>What to confirm</h3>
           <details open>
-            <summary>Inside the example</summary>
+            <summary>Ask to include</summary>
             <p>
               One taxi and driver, station or hotel pickup, fuel, parking,
               tolls, driver allowance and overnight expenses. Check permits,
@@ -186,7 +183,12 @@ export function Planner() {
     ? Number(params.get("car") ?? 1)
     : 1;
   const [car, setCar] = useState(initCar),
-    [count, setCount] = useState(Math.min(4, fleet[initCar].max)),
+    [count, setCount] = useState(
+      Math.min(
+        Math.max(1, Math.floor(Number(params.get("people"))) || 4),
+        fleet[initCar].max,
+      ),
+    ),
     [senior, setSenior] = useState(0);
   const [city, setCity] = useState(
     cities.find((c) => c === params.get("city")) || cities[0],
@@ -202,12 +204,15 @@ export function Planner() {
     [review, setReview] = useState(false),
     [copied, setCopied] = useState("");
   const [hotel, setHotel] = useState(params.has("hotel"));
-  const factor = ["05", "06"].includes(date.slice(5, 7)) ? site.peakFactor : 1;
-  const estimate =
-    !route && city === "Haridwar" && days !== 12 && factor
-      ? range(car, 1, factor)
-      : null;
-  const duration = route ? trips[route][2] : days + " days";
+  const [shortDays, setShortDays] = useState(Number(params.get("days")) || 0);
+  const options = [[10, 11, 12], [5, 6, 7], [3, 4, 5], [3, 4, 5], [4, 5], []][
+    route
+  ];
+  const duration = !route
+    ? days + " days"
+    : options.includes(shortDays)
+      ? shortDays + " days"
+      : trips[route][2];
   return (
     <>
       <div hidden={review}>
@@ -242,7 +247,7 @@ export function Planner() {
                   f.get("notes"),
                   f.get("name"),
                   f.get("phone"),
-                  estimate ? "Indicative taxi budget — " + estimate : "",
+
                   "Please confirm availability, fixed total including GST, exclusions, driver details, extra-day rate and cancellation terms.",
                 ]
                   .filter(Boolean)
@@ -255,6 +260,22 @@ export function Planner() {
           >
             <h3>Plan your yatra</h3>
             {!route && <Pace days={days} change={setDays} />}
+            {route > 0 && options.length > 0 && (
+              <label>
+                Trip length
+                <select
+                  value={shortDays}
+                  onChange={(e) => setShortDays(+e.target.value)}
+                >
+                  <option value={0}>{trips[route][2]} · flexible</option>
+                  {options.map((n) => (
+                    <option key={n} value={n}>
+                      {n} days
+                    </option>
+                  ))}
+                </select>
+              </label>
+            )}
             <div className="inputs">
               <label>
                 Pickup city
@@ -276,7 +297,10 @@ export function Planner() {
                 Route
                 <select
                   value={route}
-                  onChange={(e) => setRoute(+e.target.value)}
+                  onChange={(e) => {
+                    setRoute(+e.target.value);
+                    setShortDays(0);
+                  }}
                 >
                   {trips.map(([, t], i) => (
                     <option key={i} value={i}>
@@ -354,6 +378,8 @@ export function Planner() {
                 <input
                   name="phone"
                   type="tel"
+                  pattern="[+]?[0-9 ]{8,18}"
+                  title="Use your country code and phone number"
                   autoComplete="tel"
                   maxLength={20}
                 />
@@ -381,12 +407,10 @@ export function Planner() {
             </label>
             <div className="estimate" aria-live="polite">
               <small>{duration} · Whole vehicle</small>
-              <b>{estimate || "Custom quote required"}</b>
+              <b>Custom quote for {fleet[car].name}</b>
               <small>
-                {estimate && factor
-                  ? range(car, days, factor) + " / day · "
-                  : ""}
-                Taxi only · {site.gst}
+                {hotel ? "Taxi + separate hotel quote" : "Taxi only"} ·{" "}
+                {site.gst}
               </small>
             </div>
             <small>

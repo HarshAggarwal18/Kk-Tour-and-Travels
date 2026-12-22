@@ -12,22 +12,15 @@ export const site = {
   address: process.env.NEXT_PUBLIC_ADDRESS,
   email: process.env.NEXT_PUBLIC_EMAIL,
   gst: "GST to be confirmed in writing",
-  peakFactor: null as number | null, // No approved May/June band yet
   analytics: process.env.NEXT_PUBLIC_GA_ID,
 };
 export const fleet = [
-  { name: "Dzire / Etios", max: 3, low: 32000, high: 38000 },
-  { name: "Ertiga", max: 5, low: 42000, high: 52000 },
-  { name: "Innova Crysta", max: 6, low: 55000, high: 65000 },
-  { name: "Tempo Traveller 12", max: 11, low: 78000, high: 95000 },
-  { name: "Tempo Traveller 17", max: 16, low: 98000, high: 120000 },
+  { name: "Dzire / Etios", max: 3 },
+  { name: "Ertiga", max: 5 },
+  { name: "Innova Crysta", max: 6 },
+  { name: "Tempo Traveller 12", max: 11 },
+  { name: "Tempo Traveller 17", max: 16 },
 ];
-export const money = (n: number) => "₹" + Math.round(n).toLocaleString("en-IN");
-export function range(i: number, days = 1, factor = 1) {
-  return [fleet[i].low, fleet[i].high]
-    .map((x) => money((x * factor) / days))
-    .join(" – ");
-}
 export const trips = [
   [
     "char-dham-taxi-haridwar",

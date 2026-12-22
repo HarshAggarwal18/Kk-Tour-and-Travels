@@ -1,0 +1,25 @@
+@font-face {
+  font-display: swap;
+  font-family: Inter;
+  src: url(../assets/0.woff2);
+  font-weight: 100 900;
+}
+@font-face {
+  font-display: swap;
+  font-family: Fraunces;
+  src: url(../assets/1.woff2);
+  font-weight: 100 900;
+}
+@font-face {
+  font-display: swap;
+  font-family: Fraunces;
+  src: url(../assets/2.woff2);
+  font-weight: 100 900;
+  font-style: italic;
+}
+@font-face {
+  font-display: swap;
+  font-family: Caveat;
+  src: url(../assets/3.woff2);
+  font-weight: 400 700;
+}

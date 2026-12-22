@@ -200,7 +200,7 @@ export default async function Page({ params }: Props) {
                 : ""
         }
       />
-      <More to="vehicles-fares">Vehicle estimates</More>
+      <More to="vehicles-fares">Compare vehicles</More>
     </Panel>
   );
 }

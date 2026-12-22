@@ -9,7 +9,7 @@ export const information: Record<string, string[]> = {
   "tempo-traveller-char-dham": [
     "Travelling together",
     "a7",
-    "For 8–11 people consider the 12-seat Traveller. For 13–16 consider the 17-seat option.",
+    "For 8–11 people consider the 12-seat Traveller. For 12–16 consider the 17-seat option.",
     "Confirm luggage volume, step height, aisle space and seat layout. Ask for actual vehicle photos before booking.",
   ],
   "taxi-hotel-packages": [
@@ -27,13 +27,13 @@ export const information: Record<string, string[]> = {
   about: [
     "Our corner of Uttarakhand",
     "a1",
-    "Char Dham Taxi helps families compare a private taxi journey through Uttarakhand, from pickup to the return home.",
+    "We help families compare a private taxi journey through Uttarakhand, from pickup to the return home.",
     "Golu is an illustrated guide. The photographs show the destinations. Ask for current vehicle and driver details before deciding.",
   ],
   reviews: [
-    "Before you trust a review",
+    "Check your booking",
     "a5",
-    "No verified customer reviews are published here yet. Start with details you can check yourself.",
+    "Before paying, confirm the booking directly with the operator using the published phone number.",
     "Match the office and business name to the payment recipient. Ask for a sample voucher showing the operator, vehicle, dates, pickup, total, advance, balance and refund terms.",
   ],
   "yatra-registration-help": [
@@ -51,7 +51,7 @@ export const information: Record<string, string[]> = {
   "terms-cancellation-refund": [
     "Before paying an advance",
     "a10",
-    "This website provides estimates. An enquiry does not confirm availability. Obtain the full itinerary, inclusions, GST, advance and balance dates in writing.",
+    "Fares are quoted for your specific dates and group. An enquiry does not confirm availability. Obtain the full itinerary, inclusions, GST, advance and balance dates in writing.",
     "Confirm cancellation cutoffs, deductions, refund timing and extra-day rates with the operator. Weather, road closures and official restrictions may change the route. Check separate terms for hotels and trek services.",
   ],
   contact: [
