@@ -25,7 +25,7 @@ export function Quote({ query = "" }: { query?: string }) {
   return (
     <Link className="wa" href={"/plan/" + query}>
       <MessageCircle />
-      Get Exact Fare on WhatsApp
+      Plan & request a fare
     </Link>
   );
 }
@@ -58,9 +58,11 @@ export function More({
 export function Rail({
   active = 0,
   slow = false,
+  days = 10,
 }: {
   active?: number;
   slow?: boolean;
+  days?: number;
 }) {
   return (
     <section className="routebar" aria-label="Follow the yatra">
@@ -92,7 +94,7 @@ export function Rail({
                   "Days 3–4",
                   slow ? "Days 5–8" : "Days 5–7",
                   slow ? "Days 9–10" : "Days 8–9",
-                  slow ? "Return · Day 12" : "Return · Day 10",
+                  "Return · Day " + days,
                 ][i]
               }
             </small>

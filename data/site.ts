@@ -1,3 +1,4 @@
+import { plan } from "../public/js/routes";
 import business from "./business.json";
 const digits = (n?: string) => {
   const d = n?.replace(/[^0-9]/g, "") || "";
@@ -38,28 +39,28 @@ export const trips = [
   [
     "do-dham-taxi",
     "Do Dham",
-    "5–6 days",
+    "6–7 days",
     "99",
     "Travel from Haridwar towards Guptkashi. Allow separate days for the ascent and descent at Kedarnath before crossing to Badrinath. Keep the return train flexible.",
   ],
   [
     "kedarnath-taxi",
     "Kedarnath",
-    "3–4 days",
+    "4–5 days",
     "gar47",
     "Plan a night near Guptkashi. Take a local jeep from Sonprayag to Gaurikund for the trail. Confirm where the driver will wait and how you will reconnect after descending.",
   ],
   [
     "badrinath-taxi",
     "Badrinath",
-    "3–4 days",
+    "4–5 days",
     "btem3",
     "Break the drive at Pipalkoti or Joshimath. Leave time for the walk from parking to the painted Singhdwar. Check local access before adding Mana.",
   ],
   [
     "gangotri-yamunotri-taxi",
     "Gangotri–Yamunotri",
-    "4–5 days",
+    "5 days",
     "yam2",
     "Start with the Yamuna valley and the walk above Janki Chatti. Continue via Uttarkashi to Gangotri by road. Arrange a clear pickup time after each darshan.",
   ],
@@ -79,55 +80,21 @@ export const chapters = [
   "badrinath",
   "return-to-haridwar",
 ];
-export const itinerary = [
-  [
-    "Haridwar → Barkot",
-    "210 km · 7–8 h",
-    "Meet at the station or hotel. Arrive the previous evening if your train is late.",
-  ],
-  [
-    "Barkot → Janki Chatti → Barkot",
-    "90 km · 4–5 h",
-    "Yamunotri has a separate uphill trail. Check support options and meeting points.",
-  ],
-  ["Barkot → Uttarkashi", "100 km · 4–5 h", "Keep the evening free for rest."],
-  [
-    "Uttarkashi → Gangotri → Uttarkashi",
-    "200 km · 7–8 h",
-    "Allow time to walk from parking. Consider a halt near Harsil if delayed.",
-  ],
-  [
-    "Uttarkashi → Guptkashi",
-    "220 km · 8–10 h",
-    "A long road section. Split it with a night en route if it exceeds legal driving hours.",
-  ],
-  [
-    "Guptkashi → Sonprayag → Kedarnath",
-    "30 km · 1–2 h + transfer and trek",
-    "Book the high-altitude stay separately. Confirm fitness and access before climbing.",
-  ],
-  [
-    "Kedarnath → Guptkashi",
-    "30 km · 1–2 h after descent",
-    "Agree on a backup call time if the signal drops.",
-  ],
-  [
-    "Guptkashi → Badrinath",
-    "190 km · 7–8 h",
-    "Check road conditions before leaving. Allow for an earlier overnight stop.",
-  ],
-  [
-    "Badrinath → Pipalkoti",
-    "80 km · 3–4 h",
-    "Darshan first. Add Mana only if conditions allow.",
-  ],
-  [
-    "Pipalkoti → Haridwar",
-    "235 km · 7–9 h",
-    "Travel via Devprayag and Rishikesh. Avoid tight train connections.",
-  ],
-];
+export const itinerary = plan("char").map((r) => [
+  r.title,
+  r.km + " km · " + r.time,
+  r.note,
+]);
 export const faq = [
+  [
+    "What does the estimate cover?",
+    site.note + " " + site.includes + " " + site.excludes + " " + site.gst,
+  ],
+  ["How do I confirm or cancel?", site.payment + " " + site.cancellation],
+  [
+    "Can my parents take a slower trip?",
+    "The 12-day circuit adds a rest in Guptkashi and a return buffer. Consult a doctor about high altitude before travelling. Request boarding and luggage details.",
+  ],
   [
     "Is registration free?",
     "Yes. Each pilgrim must register through Tourist Care Uttarakhand. Never pay an agent for registration.",

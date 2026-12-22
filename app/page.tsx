@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import Script from "next/script";
-import { fleet, site, trips, fareRange } from "../data/site";
+import { faq, itinerary, fleet, site, trips, fareRange } from "../data/site";
 import { meta } from "../data/meta";
 
 export const metadata = {
@@ -51,6 +51,16 @@ export default function Home() {
     whatsapp: site.whatsapp,
     contacts: `<p>${escapeHtml(site.contact)} · ${escapeHtml(site.address)}<br><a href="mailto:${escapeHtml(site.email)}">${escapeHtml(site.email)}</a></p>`,
     lead: escapeHtml(site.lead),
+    payment: escapeHtml(site.payment),
+    cancel: escapeHtml(site.cancellation),
+    person: escapeHtml(site.contact),
+    fallback: `<h2>Char Dham by road</h2><a href="tel:+${site.phone}">Call +${site.phone}</a> · <a href="https://wa.me/${site.whatsapp}">WhatsApp</a><ol>${itinerary.map(([t]) => "<li>" + escapeHtml(t) + "</li>").join("")}</ol><a href="vehicles-fares/">Compare vehicles</a>`,
+    faq: faq
+      .map(
+        ([q, a]) =>
+          `<details><summary>${escapeHtml(q)}<svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>${escapeHtml(a)}</p></details>`,
+      )
+      .join(""),
     includes: escapeHtml(site.includes),
     excludes: escapeHtml(site.excludes),
     terms: escapeHtml(site.note + " " + site.gst),

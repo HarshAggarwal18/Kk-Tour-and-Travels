@@ -26,7 +26,8 @@
 <button class="open-menu" aria-label="Menu" aria-haspopup="dialog" type="button"><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M2 6H22M2 12H22M2 18H22"/></svg></button>
 </header>
 
-<main>
+<main id="main">
+<noscript><style>.journey,.film-btn,.open-menu,[data-route-list],.calc,.hd-story,.sheet,.finale-cta{display:none!important}.rv{opacity:1!important}</style><div class="plain">{{fallback}}</div></noscript>
 
 
 <section class="hero hero-d" id="hero" aria-labelledby="h1">
@@ -43,6 +44,7 @@
     <p class="lead">{{lead}}</p>
     <div class="hero-cta">
       <a class="btn btn-cream" href="#journey" id="begin">Begin at Haridwar <svg class="ico" aria-hidden="true"><use href="#i-down"/></svg></a>
+      <button class="route-shortcut" type="button" data-route-list>Route &amp; fare ↗</button>
       <button class="film-btn" type="button" data-film><span class="play" aria-hidden="true"><svg class="ico"><use href="#i-play"/></svg></span><span>Watch the film<small>40 seconds</small></span></button>
     </div>
   </div>
@@ -66,7 +68,7 @@
       <button class="hud-y" type="button" data-ymenu="journey" aria-haspopup="dialog" aria-expanded="false"><span class="sr">Change yatra. Now showing: </span><span data-yname>Char Dham</span><svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg></button>
       <span class="hud-day" id="hudDay" aria-hidden="true">The evening before</span>
       <span class="hud-km" aria-hidden="true"><b id="hudKm">0</b> km</span>
-      <span class="hud-route" id="hudRoute" aria-hidden="true">Haridwar</span>
+      <button type="button" class="open-stops" data-route-list>Stops</button><span class="hud-route" id="hudRoute" aria-hidden="true">Haridwar</span>
     </div>
     <div class="tl" id="tl" aria-hidden="true"><div class="tl-line"><i id="tlDone"></i></div><ol id="tlStops"></ol><img class="tl-car" id="tlCar" src="img/golu/car.webp" alt="" width="320" height="361"></div>
     <div class="cards" id="cards"></div>
@@ -106,7 +108,8 @@
   <div class="wrap">
     <p class="kicker">Haridwar round trip · Private taxi</p>
     <h2 id="f-h">One vehicle, <em>one written fare.</em></h2>
-    <div class="fare-grid">
+    <p class="alternates"><a href="gangotri-yamunotri-taxi/">Gangotri &amp; Yamunotri</a> · <a href="char-dham-taxi-delhi/">From Delhi</a> · <a href="custom-trip/">Other trips</a></p>
+<div class="fare-grid">
       <form class="calc" id="calc" >
         <p class="step"><i>1</i>Your yatra</p>
         <div class="chips" role="radiogroup" aria-label="Yatra for the fare">
@@ -121,7 +124,7 @@
         <p class="step"><i>3</i>Travellers</p>
         <div class="stepper"><button type="button" id="pMinus" aria-label="One fewer traveller"><svg class="ico" aria-hidden="true"><use href="#i-minus"/></svg></button><output id="ppl" aria-live="polite">4 travellers</output><button type="button" id="pPlus" aria-label="One more traveller"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></button></div>
         <p class="caperr" id="capErr" hidden></p>
-        <label class="toggle"><input type="checkbox" id="slow"><span class="sw" aria-hidden="true"></span><span><b>Prefer a gentler pace?</b> Ask for extra time between stops.</span></label>
+        <label class="toggle"><input type="checkbox" id="slow"><span class="sw" aria-hidden="true"></span><span><b>Prefer a gentler pace?</b> <span id="slowText">Allow extra time.</span></span></label>
       </form>
       <aside class="sheet" aria-labelledby="sheetH">
         <img class="sheet-golu" src="img/golu/fare.webp" alt="" width="495" height="720" loading="lazy">
@@ -130,9 +133,9 @@
         <p class="sheet-total" id="sheetTotal" aria-live="polite">{{daily}}</p>
 <p class="sheet-note" id="sheetNote">Request a written quote for your travel dates.</p>
 <p class="sheet-note">{{terms}}</p>
-<dl><dt>What to confirm</dt><dd>{{includes}}</dd><dt>Plan separately</dt><dd>{{excludes}}</dd></dl>
+<dl><dt>What to confirm</dt><dd>{{includes}}</dd><dt>Plan separately</dt><dd>{{excludes}}</dd></dl><details class="terms"><summary>Advance, taxes &amp; cancellations</summary><p>{{payment}}</p><p>{{cancel}}</p><a href="terms-cancellation-refund/">Read booking terms</a></details>
 <a class="btn btn-wa btn-block" href="plan/" id="enqBtn">Add dates &amp; review enquiry →</a>
-<a class="quick" id="quick" href="https://wa.me/{{whatsapp}}"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg>Ask directly on WhatsApp</a>
+<a class="quick" id="quick" href="https://wa.me/{{whatsapp}}"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg>Open WhatsApp · flexible dates</a><small class="confirm">Tap Send to reach {{person}}. No booking or payment yet.</small>
 </aside>
     </div>
   </div>
@@ -146,7 +149,7 @@
       <h2 id="q-h">Before you <em>decide.</em></h2>
       <img src="img/golu/wink.webp" alt="Golu giving a thumbs up" width="422" height="720" loading="lazy">
     </div>
-    <div class="qa" id="qa"></div>
+    <div class="qa" id="qa">{{faq}}</div>
   </div>
 </section>
 
@@ -169,10 +172,18 @@
 {{contacts}}
 {{links}}
 <p class="foot-note">Routes, times and distances are approximate. Confirm access, charges and cancellation terms before paying. Golu is an illustrated guide.</p>
-<p class="foot-credits">Photographs (cropped and colour-graded) from <a href="https://commons.wikimedia.org" target="_blank" rel="noopener">Wikimedia Commons</a>, licensed CC BY-SA: “Ganga aarti of Haridwar” by Swastika Thakur; “Yamunotri shrine” by AaS; “Gangotri temple in evening” by schwiki; “Kedarnath Temple in Rainy season” by Shivam Kumar 766; “Badrinath at night” by Heavren; “Devprayag Confluence Oct 2019” by Ashishjalan8. Relief map rendered from open elevation data. Golu illustrations: AI-generated by the project author.</p>
+<p class="foot-credits"><a href="admin/">Owner access</a></p><p class="foot-credits">Photographs (cropped and colour-graded) from <a href="https://commons.wikimedia.org" target="_blank" rel="noopener">Wikimedia Commons</a>, licensed CC BY-SA: “Ganga aarti of Haridwar” by Swastika Thakur; “Yamunotri shrine” by AaS; “Gangotri temple in evening” by schwiki; “Kedarnath Temple in Rainy season” by Shivam Kumar 766; “Badrinath at night” by Heavren; “Devprayag Confluence Oct 2019” by Ashishjalan8. Relief map rendered from open elevation data. Golu illustrations: AI-generated by the project author.</p>
   </div>
 </footer>
 
+<dialog id="routeDetails" class="dlg route-details" aria-labelledby="routeSummary">
+<button class="dlg-x" type="button" data-close aria-label="Close itinerary"><svg class="ico"><use href="#i-x"/></svg></button>
+<p class="kicker">Haridwar round trip</p><h3 id="routeSummary"></h3>
+<p id="routePrice"></p>
+<a class="btn btn-wa" href="#fare">Edit trip &amp; fare</a>
+<p class="hint">Jump to a stop</p><div id="jumpStops"></div>
+<ol id="routeList"></ol><p id="routeLimits"></p>
+</dialog>
 <dialog class="dlg film" id="filmDlg" aria-label="The journey film">
   <button class="dlg-x" type="button" data-close aria-label="Close the film"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>
   <iframe id="filmFrame" title="The Char Dham journey, a 40-second film" loading="lazy"></iframe>

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Phone, MessageCircle } from "lucide-react";
 import { site } from "../../data/site";
 import { Call } from "../../components/ui";
-import { MobileMenu } from "../../components/tools";
+import { MobileMenu, TripLink } from "../../components/tools";
 import Script from "next/script";
 const navigation = [
   ["haridwar", "The journey"],
@@ -51,7 +51,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           <Call />
           <MobileMenu>
             {links}
-            <Link href="/plan/">Request a fare</Link>
+            <TripLink>Request a fare</TripLink>
             <Link href="/contact/">Contact</Link>
           </MobileMenu>
         </div>
@@ -60,11 +60,16 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       <footer>
         <div className="shell">
           <div className="footlinks">
-            {footer.map(([s, n]) => (
-              <Link key={s} href={"/" + s + "/"}>
-                {n}
-              </Link>
-            ))}
+            <a href={site.basePath + "/admin/"}>Admin</a>
+            {footer.map(([s, n]) =>
+              s === "plan" ? (
+                <TripLink key={s}>{n}</TripLink>
+              ) : (
+                <Link key={s} href={"/" + s + "/"}>
+                  {n}
+                </Link>
+              ),
+            )}
           </div>
           <p>
             {site.name} · {site.contact} · {site.address} ·{" "}
@@ -82,12 +87,12 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           <Phone />
           Call
         </Link>
-        <Link className="wa" href="/plan/">
+        <TripLink className="wa">
           <MessageCircle />
-          WhatsApp
-        </Link>
-        <Link className="border" href="/vehicles-fares/">
           Get fare
+        </TripLink>
+        <Link className="border" href="/vehicles-fares/">
+          Compare
         </Link>
       </div>
       {site.analytics && /^G-[A-Z0-9]+$/.test(site.analytics) && (

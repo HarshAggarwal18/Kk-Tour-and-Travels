@@ -21,6 +21,7 @@ url='http://127.0.0.1:'+str(server.server_port)+prefix
 with sync_playwright() as p:
  b=p.chromium.launch(executable_path=shutil.which('chromium'))
  g=b.new_page()
+ g.on('dialog',lambda d:d.accept())
  errors=[]
  g.on('pageerror',lambda e:errors.append(str(e)))
  g.on('response',lambda r:errors.append(r.url) if r.status>=400 and r.url.startswith(url) else None)
@@ -60,6 +61,7 @@ with sync_playwright() as p:
   g.get_by_text('Review WhatsApp enquiry').click()
   assert all(t in g.locator('textarea').input_value() for t in ['7 days','Do Dham','5 including','Ertiga'])
   paths=sorted(Path('.').glob('*/index.html')) if w in [1440,360] else []
+  g.evaluate("sessionStorage.clear()")
   if os.getenv('QUICK'):continue
   for f in paths:
    if f.parent.name not in ('404','_not-found'):goto('/'+f.parent.name+'/');check()

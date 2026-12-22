@@ -4261,3 +4261,4 @@ main:has(form) ~ .dock {
     font-size: 17px;
   }
 }
+@media print{.dock,header,footer,.wa,.textlink,.figure,.feature{display:none!important}main,.cols{display:block!important}body{background:white;color:black}}

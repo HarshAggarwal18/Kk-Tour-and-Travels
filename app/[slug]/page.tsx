@@ -1,3 +1,4 @@
+import { keys, plan, limits } from "../../public/js/routes.js";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { Art, More, Quote, Questions, Panel, Rail } from "../../components/ui";
@@ -34,7 +35,14 @@ export default async function Page({ params }: Props) {
   const { slug: s } = await params;
   if (s === "plan")
     return (
-      <Suspense fallback={<p>Loading your planner…</p>}>
+      <Suspense
+        fallback={
+          <p>
+            Loading your planner…{" "}
+            <a href={"tel:+" + site.phone}>Call +{site.phone}</a>
+          </p>
+        }
+      >
         <Planner />
       </Suspense>
     );
@@ -160,6 +168,22 @@ export default async function Page({ params }: Props) {
           <h1>{title} taxi</h1>
           <p>{description}</p>
           <Quote query={"?trip=" + i} />
+          {i < 5 && (
+            <>
+              <h3>Suggested daily stops</h3>
+              {plan(keys[i]).map((d) => (
+                <details key={d.id}>
+                  <summary>
+                    Day {d.day} · {d.title}
+                  </summary>
+                  <p>
+                    Approx. {d.km} km · {d.time}. {d.note}
+                  </p>
+                </details>
+              ))}
+              <p>{limits}</p>
+            </>
+          )}
           <More to={i === 0 ? "senior-citizen-char-dham" : "vehicles-fares"}>
             {i === 0 ? "See each day" : "Choose a vehicle"}
           </More>
@@ -185,6 +209,17 @@ export default async function Page({ params }: Props) {
           <br />
           {site.address}
           <br />
+          <a
+            href={
+              "https://www.google.com/maps/search/?api=1&query=" +
+              encodeURIComponent(site.address)
+            }
+            target="_blank"
+            rel="noreferrer"
+          >
+            Search address on Maps
+          </a>
+          <br />
           <a href={"mailto:" + site.email}>{site.email}</a>
           <br />
           <a href={"https://wa.me/" + site.whatsapp}>
@@ -203,6 +238,27 @@ export default async function Page({ params }: Props) {
             request.
           </p>
         ))}
+      {["terms-cancellation-refund", "reviews", "about"].includes(s) && (
+        <details>
+          <summary>Written quote checklist</summary>
+          <p>
+            {site.name} · {site.contact} · +{site.phone}
+          </p>
+          <p>
+            Ask for the quote date and expiry, vehicle and seat count, pickup,
+            return, route, dates, total kilometres and extra kilometre rate.
+            Agree substitution terms and charges for delays.
+          </p>
+          <p>
+            {site.includes} {site.gst} {site.excludes}
+          </p>
+          <p>
+            Record the advance, balance due date, emergency contact, refund
+            deadlines and treatment of road closures in writing. Keep a copy of
+            the receipt.
+          </p>
+        </details>
+      )}
       {s === "yatra-registration-help" && (
         <a className="textlink" href={refs.sources[6][1]}>
           Tourist Care Uttarakhand ↗

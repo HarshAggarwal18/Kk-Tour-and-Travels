@@ -9,7 +9,7 @@ export const information: Record<string, string[]> = {
   "tempo-traveller-char-dham": [
     "Travelling together",
     "a7",
-    "For 8–11 people consider the 12-seat Traveller. For 12–16 consider the 17-seat option.",
+    `For up to ${site.fleet[3].max} travellers consider the ${site.fleet[3].name}. For up to ${site.fleet[4].max} consider the ${site.fleet[4].name}.`,
     "Confirm luggage volume, step height, aisle space and seat layout. Ask for actual vehicle photos before booking.",
   ],
   "taxi-hotel-packages": [
@@ -45,7 +45,7 @@ export const information: Record<string, string[]> = {
   "privacy-policy": [
     "Your trip details",
     "a6",
-    "The planner builds your message in this browser. It does not save a lead on our server. Do not enter ID documents, payment details or health records.",
+    "The fare calculator remembers route, pace, group size and vehicle in this tab. The planner builds your message in this browser. It does not save a lead on our server. Do not enter ID documents, payment details or health records.",
     "Opening WhatsApp transfers the draft to WhatsApp. Sending shares it with the chosen recipient. WhatsApp and the hosting provider have their own privacy practices.",
   ],
   "terms-cancellation-refund": [

@@ -1,9 +1,11 @@
 "use client";
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import { X, ArrowRight, Menu } from "lucide-react";
-import { fareRange, fleet, site, trips, itinerary } from "../data/site";
+import { fareRange, fleet, site, trips } from "../data/site";
 import { Art, Quote, Panel, More, Rail } from "./ui";
-import { useSearchParams } from "next/navigation";
+import { plan } from "../public/js/routes.js";
+import Link from "next/link";
+import { usePathname, useSearchParams } from "next/navigation";
 export function MobileMenu({ children }: { children: React.ReactNode }) {
   const ref = useRef<HTMLDialogElement>(null);
   return (
@@ -48,19 +50,11 @@ function Pace({ days, change }: { days: number; change: (n: number) => void }) {
 }
 export function Itinerary() {
   const [days, set] = useState(12);
-  const rows = itinerary.slice();
-  if (days === 12)
-    rows.splice(7, 0, [
-      "Rest in Guptkashi",
-      "No onward drive",
-      "Sleep in after the descent. Review road conditions with your driver.",
-    ]);
-  if (days > 10)
-    rows.push([
-      "Haridwar buffer",
-      "Local drop",
-      "Save this day for delays or a relaxed departure.",
-    ]);
+  const rows = plan("char", days).map((r) => [
+    r.title,
+    r.km + " km · " + r.time,
+    r.note,
+  ]);
   return (
     <>
       <section className="shell content cols">
@@ -108,7 +102,7 @@ export function Itinerary() {
           <Quote query={"?days=" + days} />
         </div>
       </section>
-      <Rail slow={days === 12} />
+      <Rail days={days} slow={days === 12} />
     </>
   );
 }
@@ -198,16 +192,21 @@ export function Planner() {
     [draft, setDraft] = useState(""),
     [review, setReview] = useState(false),
     [copied, setCopied] = useState("");
+  useEffect(() => {
+    const back = () => setReview(location.hash === "#review" && !!draft);
+    window.addEventListener("popstate", back);
+    return () => window.removeEventListener("popstate", back);
+  }, [draft]);
   const [hotel, setHotel] = useState(params.has("hotel"));
   const [shortDays, setShortDays] = useState(Number(params.get("days")) || 0);
-  const options = [[10, 11, 12], [5, 6, 7], [3, 4, 5], [3, 4, 5], [4, 5], []][
-    route
-  ];
+  const options = [[10, 11, 12], [6, 7], [4, 5], [4, 5], [5], []][route];
   const duration = !route
     ? days + " days"
     : options.includes(shortDays)
       ? shortDays + " days"
-      : trips[route][2];
+      : options.length
+        ? options[0] + " days"
+        : trips[route][2];
   const durationNumbers = duration.match(/\d+/g)?.map(Number) ?? [];
   const estimate =
     city === "Haridwar" && durationNumbers.length
@@ -230,6 +229,10 @@ export function Planner() {
                   "Namaste! Please quote a private taxi for " +
                     trips[route][1] +
                     ".",
+                  "Enquiry YT-" + Date.now().toString(36).toUpperCase(),
+                  route === 5 ? "Places — " + f.get("places") : "",
+                  "Return — " + (f.get("drop") || city),
+                  f.get("arrival") ? "Arrival — " + f.get("arrival") : "",
                   "Pickup — " + city + " · " + f.get("point"),
                   "Start — " + (date || "Flexible"),
                   "Duration — " + duration,
@@ -241,7 +244,11 @@ export function Planner() {
                   "Large bags — " + f.get("bags"),
                   "Preferred vehicle — " + fleet[car].name,
                   estimate ? "Estimated taxi fare — " + estimate : "",
-                  hotel ? "Please quote hotels separately." : "Taxi only.",
+                  hotel
+                    ? "Please quote hotels separately. Rooms requested — " +
+                      f.get("rooms") +
+                      ""
+                    : "Taxi only.",
                   f.has("updates")
                     ? "Can you send evening family updates?"
                     : "",
@@ -255,6 +262,11 @@ export function Planner() {
                   .join("\n"),
               );
               setCopied("");
+              history.pushState(
+                { ...history.state, yatraReview: true },
+                "",
+                "#review",
+              );
               setReview(true);
               window.scrollTo(0, 0);
             }}
@@ -265,10 +277,9 @@ export function Planner() {
               <label>
                 Trip length
                 <select
-                  value={shortDays}
+                  value={options.includes(shortDays) ? shortDays : options[0]}
                   onChange={(e) => setShortDays(+e.target.value)}
                 >
-                  <option value={0}>{trips[route][2]} · flexible</option>
                   {options.map((n) => (
                     <option key={n} value={n}>
                       {n} days
@@ -277,7 +288,19 @@ export function Planner() {
                 </select>
               </label>
             )}
+            {city !== "Haridwar" && (
+              <p>
+                Allow extra time for transfers to and from Haridwar. Ask for the
+                additional days and cost in writing.
+              </p>
+            )}
             <div className="inputs">
+              {route === 5 && (
+                <label className="wide">
+                  Places to visit
+                  <input required name="places" maxLength={130} />
+                </label>
+              )}
               <label>
                 Pickup city
                 <select value={city} onChange={(e) => setCity(e.target.value)}>
@@ -290,8 +313,12 @@ export function Planner() {
                 Meeting point
                 <input
                   name="point"
+                  key={city}
                   maxLength={90}
-                  defaultValue={params.get("point") || "Decide later"}
+                  defaultValue={
+                    (city === params.get("city") && params.get("point")) ||
+                    "Decide later"
+                  }
                 />
               </label>
               <label>
@@ -311,7 +338,7 @@ export function Planner() {
                 </select>
               </label>
               <label>
-                Start date
+                Start date (blank if flexible)
                 <input
                   type="date"
                   min={new Date().toLocaleDateString("sv-SE", {
@@ -329,9 +356,22 @@ export function Planner() {
                   value={count}
                   onChange={(e) => {
                     const n = +e.target.value;
+                    if (n > fleet[car].max) {
+                      const next = fleet.findIndex((f) => f.max >= n);
+                      if (
+                        !confirm(
+                          "For " +
+                            n +
+                            " travellers, change to " +
+                            fleet[next].name +
+                            " and update the estimate?",
+                        )
+                      )
+                        return;
+                      setCar(next);
+                    }
                     setCount(n);
                     setSenior(Math.min(n, senior));
-                    setCar(fleet.findIndex((f) => f.max >= n));
                   }}
                 >
                   {Array.from(
@@ -396,6 +436,27 @@ export function Planner() {
                   maxLength={260}
                 />
               </label>
+              <label>
+                Arrival time (optional)
+                <input type="time" name="arrival" />
+              </label>
+              <label>
+                Return drop
+                <input placeholder={city} name="drop" maxLength={90} />
+              </label>
+              {hotel && (
+                <label>
+                  Rooms requested
+                  <input
+                    required
+                    name="rooms"
+                    type="number"
+                    min="1"
+                    max={count}
+                    defaultValue="1"
+                  />
+                </label>
+              )}
             </div>
             <label className="updates">
               <input
@@ -406,7 +467,7 @@ export function Planner() {
               Request hotel options
             </label>
             <label className="updates">
-              <input name="updates" type="checkbox" defaultChecked />
+              <input name="updates" type="checkbox" />
               Ask about family updates
             </label>
             <div className="estimate" aria-live="polite">
@@ -419,8 +480,9 @@ export function Planner() {
               </small>
             </div>
             <small>
-              Final fare depends on dates and availability. Confirm it in
-              writing before paying.
+              Leave out ID numbers, payment details and medical records. Final
+              fare depends on dates and availability. Confirm it in writing
+              before paying.
             </small>
             <button className="wa">
               Review WhatsApp enquiry <ArrowRight />
@@ -433,6 +495,7 @@ export function Planner() {
           <label>
             WhatsApp message
             <textarea
+              autoFocus
               rows={13}
               value={draft}
               onChange={(e) => {
@@ -445,7 +508,9 @@ export function Planner() {
             {site.whatsapp
               ? "Tap Send in WhatsApp to deliver your enquiry."
               : "Direct chat is not set up yet. Choose a recipient in WhatsApp or copy the message."}{" "}
-            No reservation or payment is made here.
+            Opening WhatsApp shares this draft with WhatsApp. Check the
+            recipient {site.contact} (+{site.whatsapp}) before sending. No
+            reservation or payment is made here.
           </p>
           {draft.trim() && (
             <a
@@ -479,7 +544,8 @@ export function Planner() {
           <button
             className="textlink"
             onClick={() => {
-              setReview(false);
+              if (history.state?.yatraReview) history.back();
+              else setReview(false);
               window.scrollTo(0, 0);
             }}
           >
@@ -561,9 +627,50 @@ export function Checklist() {
           {t}
         </label>
       ))}
+      <p>
+        Save a copy for the road. Call {site.contact} at +{site.phone} if plans
+        change. In an emergency in India, call 112.
+      </p>
+      <button className="textlink" onClick={() => window.print()}>
+        Print or save as PDF
+      </button>
       <More to="yatra-registration-help">Free registration</More>
       <More to="pickup">Choose a pickup</More>
       <Quote />
     </Panel>
+  );
+}
+
+export function TripLink({
+  children,
+  className,
+}: {
+  children: React.ReactNode;
+  className?: string;
+}) {
+  const path = usePathname();
+  const [query, set] = useState("");
+  useEffect(() => {
+    const main = document.querySelector("main");
+    if (!main) return;
+    const sync = () =>
+      set(
+        main.querySelector<HTMLAnchorElement>('a.wa[href*="/plan/"]')?.search ||
+          "",
+      );
+    const obs = new MutationObserver(sync);
+    obs.observe(main, {
+      subtree: true,
+      attributes: true,
+      attributeFilter: ["href"],
+      childList: true,
+    });
+    sync();
+    return () => obs.disconnect();
+  }, [path]);
+  return (
+    <Link className={className} href={"/plan/" + query}>
+      {children}
+    </Link>
   );
 }

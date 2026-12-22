@@ -8,7 +8,8 @@
     "build": "next build --webpack",
     "lint": "eslint app components data",
     "typecheck": "tsc --noEmit",
-    "build:pages": "NEXT_PUBLIC_BASE_PATH=/Kk-Tour-and-Travels NEXT_PUBLIC_SITE_URL=https://harshaggarwal18.github.io/Kk-Tour-and-Travels npm run build && touch out/.nojekyll"
+    "build:pages": "NEXT_PUBLIC_BASE_PATH=/Kk-Tour-and-Travels NEXT_PUBLIC_SITE_URL=https://harshaggarwal18.github.io/Kk-Tour-and-Travels npm run build && touch out/.nojekyll",
+    "prebuild": "node scripts/settings.mjs && cp data/business.json public/business.json"
   },
   "repository": {
     "type": "git",
