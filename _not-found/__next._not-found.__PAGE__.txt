@@ -2,7 +2,7 @@
 2:I[7121,[],""]
 3:I[4581,[],""]
 4:"static/chunks/500-4af1453abe7ff604.js"
-5:"static/chunks/app/not-found-9e4d2d492f170f2f.js"
+5:"static/chunks/app/not-found-e473b8fceceff41a.js"
 6:I[8500,["500","$4","345","$5"],""]
 d:I[484,[],"OutletBoundary"]
 e:"$Sreact.suspense"
@@ -16,7 +16,7 @@ b:X
 b:C
 c:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","section",null,{"className":"shell content","children":[["$","h1",null,{"children":"We missed a turn."}],["$","$L6",null,{"className":"textlink","href":"/","children":"Back to the journey"}]]}],null,["$","$Ld",null,{"children":["$","$e",null,{"name":"Next.MetadataOutlet","children":"$@f"}]}]]}],"p":"$@10","v":null,"s":"$8"}}]]
 9:[["children",{"s":"_not-found","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L2",null,{"parallelRouterKey":"children","template":["$","$L3",null,{}]}]]}],"p":"$@a","v":"$b","s":"$8"},"c":"$Qc"}]]
-0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[null,["$","html",null,{"lang":"en","children":["$","body",null,{"children":["$","$L2",null,{"parallelRouterKey":"children","template":["$","$L3",null,{}],"notFound":[["$","section",null,{"className":"shell content","children":[["$","h1",null,{"children":"We missed a turn."}],["$","$L6",null,{"className":"textlink","href":"/","children":"Back to the journey"}]]}],[]]}]}]}]]}],"p":"$@7","v":null,"s":"$8"},"c":"$Q9"},"h":{"r":["$","$1","h",{"children":[["$","meta",null,{"name":"robots","content":"noindex"}],["$","$L12",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L14",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$e",null,{"name":"Next.Metadata","children":[["$","link","0",{"rel":"icon","href":"/Kk-Tour-and-Travels/icon.svg?954a707d8ccebba8","type":"image/svg+xml","sizes":"any"}],["$","$L15","1",{}]]}]}],null]}],null]}],"p":"$@16","v":null,"s":"$8"}},"u":"$@17","b":"fHrlV8roojNG_IinhvVXh"}
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[null,["$","html",null,{"lang":"en","children":["$","body",null,{"children":["$","$L2",null,{"parallelRouterKey":"children","template":["$","$L3",null,{}],"notFound":[["$","section",null,{"className":"shell content","children":[["$","h1",null,{"children":"We missed a turn."}],["$","$L6",null,{"className":"textlink","href":"/","children":"Back to the journey"}]]}],[]]}]}]}]]}],"p":"$@7","v":null,"s":"$8"},"c":"$Q9"},"h":{"r":["$","$1","h",{"children":[["$","meta",null,{"name":"robots","content":"noindex"}],["$","$L12",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L14",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$e",null,{"name":"Next.Metadata","children":[["$","link","0",{"rel":"icon","href":"/Kk-Tour-and-Travels/icon.svg?954a707d8ccebba8","type":"image/svg+xml","sizes":"any"}],["$","$L15","1",{}]]}]}],null]}],null]}],"p":"$@16","v":null,"s":"$8"}},"u":"$@17","b":"j5-4fndg0EyaonZtbRhcq"}
 f:null
 8:300
 17:true
