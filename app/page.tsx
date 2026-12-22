@@ -55,7 +55,7 @@ export default function Home() {
             </svg>
             <div className="door">
               <img
-                src="/assets/0.webp"
+                src={site.basePath + "/assets/0.webp"}
                 alt="Kedarnath temple below the snow peaks"
                 fetchPriority="high"
               />

@@ -14,7 +14,7 @@ export function Art({
 }) {
   return (
     <img
-      src={"/assets/" + id + ".webp"}
+      src={site.basePath + "/assets/" + id + ".webp"}
       alt={alt}
       className={cls}
       loading={cls === "figure" ? "eager" : "lazy"}

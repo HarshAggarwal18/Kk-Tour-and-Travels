@@ -3,26 +3,26 @@
 @font-face {
   font-display: swap;
   font-family: I;
-  src: url(/assets/0.woff2);
+  src: url(../public/assets/0.woff2);
   font-weight: 100 900;
 }
 @font-face {
   font-display: swap;
   font-family: F;
-  src: url(/assets/1.woff2);
+  src: url(../public/assets/1.woff2);
   font-weight: 100 900;
 }
 @font-face {
   font-display: swap;
   font-family: F;
-  src: url(/assets/2.woff2);
+  src: url(../public/assets/2.woff2);
   font-weight: 100 900;
   font-style: italic;
 }
 @font-face {
   font-display: swap;
   font-family: H;
-  src: url(/assets/3.woff2);
+  src: url(../public/assets/3.woff2);
   font-weight: 400 700;
 }
 :root {
@@ -4098,7 +4098,7 @@ header .link,
 }
 .engraving {
   height: 12vw;
-  background: url(/assets/mountains.svg) center bottom/100% 100%;
+  background: url(../public/assets/mountains.svg) center bottom/100% 100%;
 }
 a.welcome {
   display: block;

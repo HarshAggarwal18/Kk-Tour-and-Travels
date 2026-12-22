@@ -4,6 +4,7 @@ const digits = (n?: string) => {
 };
 const whatsapp = digits(process.env.NEXT_PUBLIC_WHATSAPP || "916399167668");
 export const site = {
+  basePath: process.env.NEXT_PUBLIC_BASE_PATH || "",
   name: process.env.NEXT_PUBLIC_BRAND || "Char Dham Taxi",
   phone: digits(process.env.NEXT_PUBLIC_PHONE || whatsapp),
   whatsapp,

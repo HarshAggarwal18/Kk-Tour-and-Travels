@@ -19,3 +19,7 @@ Run `npm run lint`, `npm run typecheck`, then `npm run build`. For browser tests
 Serve the contents of `out/` at the root of an HTTPS static host with directory indexes. For local review use `python3 -m http.server 3000 --directory out`. Opening an individual file from disk skips the root-relative assets. Rebuild after changing any public setting.
 
 See [the launch checklist](LAUNCH_CHECKLIST.md). Edit pricing and trip logic in data/site.ts, page content in data/pages.ts and metadata in data/meta.ts. Photo attribution is available at /sources/.
+
+## GitHub Pages
+
+Run `npm run build:pages` for https://harshaggarwal18.github.io/Kk-Tour-and-Travels/. This sets the Next.js base path and canonical site URL and adds .nojekyll. Publish the contents of out/ including .nojekyll at the root of the gh-pages branch. Changes to main require a fresh build and publication.

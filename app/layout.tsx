@@ -39,7 +39,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         </a>
         <header className="bar shell">
           <Link href="/" className="brand">
-            <img alt="" src="/assets/logo.svg" width="46" height="44" />
+            <img alt="" src={site.basePath + "/assets/logo.svg"} width="46" height="44" />
             <span className="name">{site.name}</span>
           </Link>
           <nav>{links}</nav>
