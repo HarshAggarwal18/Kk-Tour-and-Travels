@@ -2,4 +2,4 @@
 :HL["/Kk-Tour-and-Travels/assets/logo.svg","image"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":{"n":"slug","t":"d","k":"plan","s":["_not-found","_global-error","icon.svg","robots.txt","sitemap.xml"]},"h":131168,"c":"$Q2"}]]
-0:{"b":"1qeHqmI1a1VQ5zYll794O","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}
+0:{"b":"uA2kbCQnaisJbU8Z-c30W","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}
