@@ -8,7 +8,7 @@ with sync_playwright() as p:
   g=b.new_page(viewport={'width':w,'height':810},is_mobile=w==390,has_touch=w==390)
   g.on('pageerror',lambda e:print('Error',e,flush=True))
   g.set_default_timeout(18000)
-  data=g.request.get(url+'business.json').json()
+  data=g.goto(url+'business.json').json()
   assert g.goto(url).ok
   g.wait_for_selector('.card.on')
   g.locator('.route-shortcut').click()
