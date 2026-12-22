@@ -2,4 +2,4 @@
 :HL["/Kk-Tour-and-Travels/assets/logo.svg","image"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":{"n":"slug","t":"d","k":"char-dham-taxi-haridwar","s":["_not-found","_global-error","icon.svg","robots.txt","sitemap.xml"]},"h":131168,"c":"$Q2"}]]
-0:{"b":"j5-4fndg0EyaonZtbRhcq","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}
+0:{"b":"ETcVCo3iXNDX8JNBe804T","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}

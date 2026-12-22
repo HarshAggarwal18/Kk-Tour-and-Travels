@@ -34,13 +34,13 @@ const DHAM = {
   yamunotri: { name: 'Yamunotri', deva: 'यमुनोत्री', place: 'Yamunotri', photo: 'yamunotri', golu: 'd-yamunotri',
     tag: 'The daughter of the Sun.',
     stats: [['3,293 m', 'above sea level'], ['6 km', 'on foot from Janki Chatti']],
-    tip: 'Ponies and palkis wait at Janki Chatti — book at the official counter.',
+    tip: 'Check pony and palki availability and rates at the official counter in Janki Chatti.',
     legend: 'Yamuna is the daughter of Surya, the Sun, and the twin sister of Yama, the lord of death. It is said that her brother promised: whoever bathes in her waters will be spared a hard death. Her shrine sits under a glacier, beside springs so hot that pilgrims cook rice in them.',
     src: 'From the Puranas and local tradition.' },
   gangotri: { name: 'Gangotri', deva: 'गंगोत्री', place: 'Gangotri', photo: 'gangotri', golu: 'd-gangotri',
     tag: 'The river that fell from heaven.',
     stats: [['3,100 m', 'above sea level'], ['By road', 'then a short walk']],
-    tip: 'No long walk today — a good day for parents to rest their knees.',
+    tip: 'The walk depends on the permitted drop. Check access and queues before setting out.',
     legend: 'King Bhagiratha prayed for a thousand years to bring the heavenly river to earth and free the souls of his ancestors. Ganga came with a force that could have split the world — so Shiva caught her in his matted hair and let her down gently, in streams. Here she is still called Bhagirathi, after the king who would not give up.',
     src: 'From the Ramayana, the Mahabharata and the Puranas.' },
   kedarnath: { name: 'Kedarnath', deva: 'केदारनाथ', place: 'Kedarnath', photo: 'kedarnath', golu: 'd-kedarnath',
@@ -631,8 +631,8 @@ function openLegend(key) {
     $('#ppl').textContent = people;
     $('#pMinus').disabled = S.ppl === 1;
     $('#pPlus').disabled = S.ppl === +cars.at(-1).dataset.cap;
-    $('#enqBtn').href = 'plan/?' + new URLSearchParams({trip:['char','do','ked','bad'].indexOf(S.yatra),car:S.car,people:S.ppl,days});
-    quick.href = destination + '?text=' + encodeURIComponent(`Namaste! Please quote a private ${name} for ${people} on the ${y.name} yatra from Haridwar and back. ${days} days${S.slow ? ' with rest time' : ''}. Dates flexible. ${estimate ? "Estimated fare " + estimate + ". " : ""}Please confirm availability, total with taxes, exclusions, advance, extra-day charges and cancellation terms.`);
+    $('#enqBtn').href = 'plan/?' + new URLSearchParams({via:'fare',trip:['char','do','ked','bad'].indexOf(S.yatra),car:S.car,people:S.ppl,days});
+    quick.href = destination + '?text=' + encodeURIComponent(`Namaste! Please quote a private ${name} for ${people} on the ${y.name} yatra from Haridwar and back. ${days} days${S.slow ? ' with rest time' : ''}. Dates flexible. Enquiry YT-${Date.now().toString(36).toUpperCase()} · Quick WhatsApp. ${estimate ? "Estimated fare " + estimate + ". " : ""}Please confirm availability, total with taxes, exclusions, advance, extra-day charges and cancellation terms.`);
   }
   $$('input[name=fy]').forEach(i => i.addEventListener('change', () => setYatra(i.value, 'fare')));
   function select(i) {
