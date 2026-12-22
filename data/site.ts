@@ -1,26 +1,32 @@
+import business from "./business.json";
 const digits = (n?: string) => {
   const d = n?.replace(/[^0-9]/g, "") || "";
   return /^[1-9]\d{7,14}$/.test(d) ? d : "";
 };
-const whatsapp = digits(process.env.NEXT_PUBLIC_WHATSAPP || "916399167668");
+const whatsapp = digits(process.env.NEXT_PUBLIC_WHATSAPP || business.whatsapp);
 export const site = {
+  ...business,
   basePath: process.env.NEXT_PUBLIC_BASE_PATH || "",
-  name: process.env.NEXT_PUBLIC_BRAND || "Char Dham Taxi",
-  phone: digits(process.env.NEXT_PUBLIC_PHONE || whatsapp),
+  name: process.env.NEXT_PUBLIC_BRAND || business.name,
+  phone: digits(process.env.NEXT_PUBLIC_PHONE || business.phone),
   whatsapp,
   url: process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, ""),
-  address: process.env.NEXT_PUBLIC_ADDRESS,
-  email: process.env.NEXT_PUBLIC_EMAIL,
-  gst: "GST to be confirmed in writing",
+  address: process.env.NEXT_PUBLIC_ADDRESS || business.address,
+  email: process.env.NEXT_PUBLIC_EMAIL || business.email,
+
   analytics: process.env.NEXT_PUBLIC_GA_ID,
 };
-export const fleet = [
-  { name: "Dzire / Etios", max: 3 },
-  { name: "Ertiga", max: 5 },
-  { name: "Innova Crysta", max: 6 },
-  { name: "Tempo Traveller 12", max: 11 },
-  { name: "Tempo Traveller 17", max: 16 },
-];
+export const fleet = business.fleet;
+export function fareRange(car: number, days: number, lastDay = days) {
+  if (!site.showPrices || !fleet[car]) return "";
+  const f = fleet[car];
+  return (
+    "₹" +
+    (f.low * days).toLocaleString("en-IN") +
+    " – ₹" +
+    (f.high * lastDay).toLocaleString("en-IN")
+  );
+}
 export const trips = [
   [
     "char-dham-taxi-haridwar",

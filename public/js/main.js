@@ -535,13 +535,15 @@ function openLegend(key) {
     const people = S.ppl + (S.ppl === 1 ? ' traveller' : ' travellers');
     $('#sheetH').textContent = y.name + ' · ' + days + ' days';
     $('#sheetMeta').textContent = name + ' · ' + people;
-    $('#sheetTotal').textContent = 'Quote on request';
-    $('#sheetNote').textContent = 'Haridwar round trip · ' + (S.slow ? 'including extra rest time' : 'standard pace') + '. Final fare depends on your dates and availability.';
+    const amount = n => '₹' + (days * Number(n)).toLocaleString('en-IN');
+    const estimate = +car.dataset.low ? amount(car.dataset.low) + ' – ' + amount(car.dataset.high) : '';
+    $('#sheetTotal').textContent = estimate || 'Quote on request';
+    $('#sheetNote').textContent = (estimate ? 'Estimated total · ' : 'Haridwar round trip · ') + (S.slow ? 'including extra rest time' : 'standard pace') + '.';
     $('#ppl').textContent = people;
     $('#pMinus').disabled = S.ppl === 1;
     $('#pPlus').disabled = S.ppl === +cars.at(-1).dataset.cap;
     $('#enqBtn').href = 'plan/?' + new URLSearchParams({trip:['char','do','ked','bad'].indexOf(S.yatra),car:S.car,people:S.ppl,days});
-    quick.href = destination + '?text=' + encodeURIComponent(`Namaste! Please quote a private ${name} for ${people} on the ${y.name} yatra from Haridwar and back. ${days} days${S.slow ? ' with rest time' : ''}. Dates flexible. Please confirm availability, total with taxes, exclusions, advance, extra-day charges and cancellation terms.`);
+    quick.href = destination + '?text=' + encodeURIComponent(`Namaste! Please quote a private ${name} for ${people} on the ${y.name} yatra from Haridwar and back. ${days} days${S.slow ? ' with rest time' : ''}. Dates flexible. ${estimate ? "Estimated fare " + estimate + ". " : ""}Please confirm availability, total with taxes, exclusions, advance, extra-day charges and cancellation terms.`);
   }
   $$('input[name=fy]').forEach(i => i.addEventListener('change', () => setYatra(i.value, 'fare')));
   function select(i) {

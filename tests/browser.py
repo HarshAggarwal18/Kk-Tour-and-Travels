@@ -53,6 +53,7 @@ with sync_playwright() as p:
   g.locator('#pPlus').click()
   g.locator('.toggle').click()
   assert '7 days' in g.inner_text('#sheetH')
+  assert '₹28,000 – ₹33,600' in g.inner_text('#sheetTotal')
   assert '5 travellers' in parse_qs(urlparse(g.locator('#quick').get_attribute('href')).query)['text'][0]
   if os.getenv('SHOTS'):g.screenshot(path='../../fare'+str(w)+'.jpg')
   g.locator('#enqBtn').click()
@@ -70,10 +71,10 @@ with sync_playwright() as p:
   g.get_by_role('combobox',name='Travellers',exact=True).select_option(label='8')
   g.get_by_label('Special requests').fill('Rest stops & help')
   g.get_by_role('button',name='12 days').click()
-  assert 'Custom quote' in g.inner_text('main')
+  assert '₹84,000 – ₹96,000' in g.inner_text('main')
   g.get_by_text('Review WhatsApp enquiry').click()
   msg=g.locator('textarea').input_value()
-  assert all(t in msg for t in ['Tempo Traveller 12','Rest stops & help','12 days'])
+  assert all(t in msg for t in ['₹84,000 – ₹96,000','Tempo Traveller 12','Rest stops & help','12 days'])
   number=g.locator('header a[href^="tel:"]').get_attribute("href").split("+")[1]
   assert g.locator("main a.wa:visible").get_attribute("href").startswith("https://wa.me/"+os.getenv("NEXT_PUBLIC_WHATSAPP",number)+"?text=")
   assert parse_qs(urlparse(g.locator('main a.wa:visible').get_attribute('href')).query)['text'][0]==msg

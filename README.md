@@ -33,3 +33,11 @@ For the Pages build, run `BASE_PATH=/Kk-Tour-and-Travels npm test`. To exercise 
 ## Moving to a custom domain
 
 Set NEXT_PUBLIC_SITE_URL to the final HTTPS origin without a trailing slash and leave NEXT_PUBLIC_BASE_PATH empty. Run `npm run build` and `npm test`. Publish out/ at the web root. The GitHub project export contains a repository prefix and must be rebuilt for a custom domain. If using GitHub Pages, verify domain ownership in GitHub first, configure the custom domain under Pages, follow the DNS instructions there, retain the CNAME file and .nojekyll on the publication branch, and enforce HTTPS after certificate issuance. Check /sitemap.xml, /robots.txt, /plan/ and a shared link before announcing the move.
+
+## Business settings
+
+The shared public data in data/business.json drives the contact information, rate cards, planner, terms and WhatsApp drafts. Do not put secrets here. Keep vehicles in ascending order of group size. The first five are the small sedan, Ertiga, Crysta and two Traveller sizes. For Haridwar, the estimator multiplies the low and high daily amounts by trip duration. Flexible itineraries use the shortest and longest possible durations. Other pickup cities and custom routes require a written quote. Set showPrices to false to hide rates on the customer site.
+
+The initial rates are suggested planning ranges based on [Shiv Ganga's Haridwar cab table](https://www.shivgangatravels.com/cabs) and [Char Dham Tour's rentals](https://www.chardhamtour.in/). Ertiga and the two Traveller brackets are editorial estimates. Advertised inclusions differ. Recheck operator costs before giving a binding quote. Payment and refund terms are confirmed separately with each booking.
+
+The management tool is distributed separately and should stay off GitHub Pages. It uses the owner's Git access to publish both branches together. Rebuild the website after manually editing the JSON.

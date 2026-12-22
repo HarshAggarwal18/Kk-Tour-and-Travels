@@ -1,4 +1,4 @@
-import { chapters, trips } from "./site";
+import { chapters, trips, site } from "./site";
 export const information: Record<string, string[]> = {
   "char-dham-taxi-delhi": [
     "Char Dham from Delhi",
@@ -51,8 +51,8 @@ export const information: Record<string, string[]> = {
   "terms-cancellation-refund": [
     "Before paying an advance",
     "a10",
-    "Fares are quoted for your specific dates and group. An enquiry does not confirm availability. Obtain the full itinerary, inclusions, GST, advance and balance dates in writing.",
-    "Confirm cancellation cutoffs, deductions, refund timing and extra-day rates with the operator. Weather, road closures and official restrictions may change the route. Check separate terms for hotels and trek services.",
+    site.payment,
+    site.cancellation,
   ],
   contact: [
     "Talk about your trip",

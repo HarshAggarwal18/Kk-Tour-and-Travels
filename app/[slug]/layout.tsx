@@ -67,7 +67,8 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             ))}
           </div>
           <p>
-            {site.name} · Uttarakhand {site.address} {site.email}{" "}
+            {site.name} · {site.contact} · {site.address} ·{" "}
+            <a href={"mailto:" + site.email}>{site.email}</a> ·{" "}
             {site.phone && "+" + site.phone}
           </p>
           <small>

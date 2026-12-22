@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import Script from "next/script";
-import { fleet, site, trips } from "../data/site";
+import { fleet, site, trips, fareRange } from "../data/site";
 import { meta } from "../data/meta";
 
 export const metadata = {
@@ -49,13 +49,16 @@ export default function Home() {
     brand: escapeHtml(site.name),
     phone: site.phone,
     whatsapp: site.whatsapp,
-    contacts: escapeHtml(
-      [site.address, site.email].filter(Boolean).join(" · "),
-    ),
+    contacts: `<p>${escapeHtml(site.contact)} · ${escapeHtml(site.address)}<br><a href="mailto:${escapeHtml(site.email)}">${escapeHtml(site.email)}</a></p>`,
+    lead: escapeHtml(site.lead),
+    includes: escapeHtml(site.includes),
+    excludes: escapeHtml(site.excludes),
+    terms: escapeHtml(site.note + " " + site.gst),
+    daily: site.showPrices ? "Estimated fare" : "Request a quote",
     cars: fleet
       .map(
-        ({ name, max }, i) =>
-          `<label><input type="radio" name="car" data-cap="${max}" value="${i}" ${i === 1 ? "checked" : ""}><span><b>${escapeHtml(name)}</b><small>Up to ${max} travellers</small></span></label>`,
+        ({ name, max, low, high }, i) =>
+          `<label><input type="radio" name="car" data-cap="${max}" data-low="${site.showPrices ? low : 0}" data-high="${site.showPrices ? high : 0}" value="${i}" ${i === 1 ? "checked" : ""}><span><b>${escapeHtml(name)}</b><small>Up to ${max} travellers</small>${site.showPrices ? `<i>${fareRange(i, 1)} / day</i>` : ""}</span></label>`,
       )
       .join(""),
     links:
@@ -92,6 +95,7 @@ export default function Home() {
             telephone: "+" + site.phone,
             areaServed: "Uttarakhand, India",
             email: site.email,
+            address: site.address,
           }).replaceAll("<", "\\u003c"),
         }}
       />

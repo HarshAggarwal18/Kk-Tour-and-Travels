@@ -173,6 +173,25 @@ export default async function Page({ params }: Props) {
     <Panel tag={site.name} title={title} art={art}>
       <p>{lead}</p>
       <p>{detail}</p>
+      {["about", "contact", "terms-cancellation-refund"].includes(s) && (
+        <address
+          style={{
+            fontStyle: "normal",
+            lineHeight: 1.65,
+            overflowWrap: "anywhere",
+          }}
+        >
+          <strong>{site.contact}</strong>
+          <br />
+          {site.address}
+          <br />
+          <a href={"mailto:" + site.email}>{site.email}</a>
+          <br />
+          <a href={"https://wa.me/" + site.whatsapp}>
+            WhatsApp +{site.whatsapp}
+          </a>
+        </address>
+      )}
       {s === "contact" &&
         (site.phone ? (
           <a className="textlink" href={"tel:+" + site.phone}>

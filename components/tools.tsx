@@ -1,7 +1,7 @@
 "use client";
 import { useState, useRef } from "react";
 import { X, ArrowRight, Menu } from "lucide-react";
-import { fleet, site, trips, itinerary } from "../data/site";
+import { fareRange, fleet, site, trips, itinerary } from "../data/site";
 import { Art, Quote, Panel, More, Rail } from "./ui";
 import { useSearchParams } from "next/navigation";
 export function MobileMenu({ children }: { children: React.ReactNode }) {
@@ -125,8 +125,7 @@ export function Fares() {
         </h1>
         <Pace days={days} change={set} />
         <p>
-          Choose a vehicle to request a whole-trip quote. Rates depend on the
-          dates, itinerary and luggage.
+          {site.note} {site.gst}
         </p>
         <div className="vehicles">
           {fleet.map((f, i) => (
@@ -135,7 +134,10 @@ export function Fares() {
                 {f.name}
                 <small>Up to {f.max} people</small>
               </span>
-              <span>Request fare →</span>
+              <span>
+                {fareRange(i, days) || "Request fare →"}
+                {site.showPrices && <small>{fareRange(i, 1)} / day</small>}
+              </span>
             </More>
           ))}
         </div>
@@ -149,19 +151,12 @@ export function Fares() {
         <div>
           <h3>What to confirm</h3>
           <details open>
-            <summary>Ask to include</summary>
-            <p>
-              One taxi and driver, station or hotel pickup, fuel, parking,
-              tolls, driver allowance and overnight expenses. Check permits,
-              Green Card and trip card.
-            </p>
+            <summary>Fare details</summary>
+            <p>{site.includes}</p>
           </details>
           <details open>
             <summary>Budget separately</summary>
-            <p>
-              Stays, meals, local jeeps, pony, palki, porter, helicopter,
-              personal expenses and extra days. Check GST before paying.
-            </p>
+            <p>{site.excludes}</p>
           </details>
           <details>
             <summary>Choosing a vehicle</summary>
@@ -213,6 +208,11 @@ export function Planner() {
     : options.includes(shortDays)
       ? shortDays + " days"
       : trips[route][2];
+  const durationNumbers = duration.match(/\d+/g)?.map(Number) ?? [];
+  const estimate =
+    city === "Haridwar" && durationNumbers.length
+      ? fareRange(car, durationNumbers[0], durationNumbers[1])
+      : "";
   return (
     <>
       <div hidden={review}>
@@ -240,6 +240,7 @@ export function Planner() {
                     " senior(s)",
                   "Large bags — " + f.get("bags"),
                   "Preferred vehicle — " + fleet[car].name,
+                  estimate ? "Estimated taxi fare — " + estimate : "",
                   hotel ? "Please quote hotels separately." : "Taxi only.",
                   f.has("updates")
                     ? "Can you send evening family updates?"
@@ -333,9 +334,12 @@ export function Planner() {
                     setCar(fleet.findIndex((f) => f.max >= n));
                   }}
                 >
-                  {Array.from({ length: 16 }, (_, i) => (
-                    <option key={i}>{i + 1}</option>
-                  ))}
+                  {Array.from(
+                    { length: fleet[fleet.length - 1].max },
+                    (_, i) => (
+                      <option key={i}>{i + 1}</option>
+                    ),
+                  )}
                 </select>
               </label>
               <label>
@@ -407,7 +411,8 @@ export function Planner() {
             </label>
             <div className="estimate" aria-live="polite">
               <small>{duration} · Whole vehicle</small>
-              <b>Custom quote for {fleet[car].name}</b>
+              <b>{estimate || "Custom quote for " + fleet[car].name}</b>
+              {estimate && <small>{site.note}</small>}
               <small>
                 {hotel ? "Taxi + separate hotel quote" : "Taxi only"} ·{" "}
                 {site.gst}
